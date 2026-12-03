@@ -271,6 +271,61 @@ select.inp{appearance:none;-webkit-appearance:none;background:#fff url("data:ima
 .aerr{color:#c2413b;font-size:14px;min-height:20px;margin:10px 4px 0}
 .empty{text-align:center;padding:26px 10px;color:var(--mute)}
 .empty svg{width:48px;height:48px;display:block;margin:0 auto 8px}
+.me-card{position:relative;display:flex;align-items:center;gap:14px;background:var(--card);border-radius:22px;padding:14px;box-shadow:var(--sh)}
+.me-card .cam{position:absolute;inset-inline-start:72px;top:72px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;border:2px solid #fff}
+.ob .me-card{background:none;box-shadow:none;justify-content:center}.ob .me-card .cam{position:static;margin-inline-start:-34px;margin-top:64px}
+.me-t b{display:block;font-size:18px;font-weight:600}.me-t span{display:block;color:var(--mute);font-size:13px}.me-t small{display:block;color:var(--mute);font-size:12px;margin-top:2px}
+.rlist{display:grid;gap:6px;background:var(--card);border-radius:22px;padding:6px;box-shadow:var(--sh)}
+.rlist button{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;text-align:start;min-height:52px}
+.rlist .rl-t{flex:1}.rlist b{display:block;font-weight:500;font-size:15px}.rlist small{color:var(--mute);font-size:12px}
+.rlist button.sel{background:var(--bg)}.rlist .av{width:36px;height:36px;font-size:14px}
+/* compact iPhone sizing */
+body{font-size:15px}
+.app{padding:0 16px calc(env(safe-area-inset-bottom) + 96px)}
+svg.i{stroke-width:2.4}
+.top{padding-top:calc(env(safe-area-inset-top) + 10px);gap:8px}
+.top .hi{gap:10px;min-height:44px}.top .hi .av{width:42px;height:42px;font-size:16px}
+.top .hi b{font-size:16px}.top .hi small{font-size:12px}
+.icb{width:40px;height:40px;box-shadow:0 2px 10px rgba(40,30,45,.06)}.icb svg.i{width:18px;height:18px}
+.dotn{min-width:17px;height:17px;font-size:10px;line-height:17px;padding:0 4px}
+.hl{font-size:34px;margin-top:18px}
+.psub{font-size:13px;margin-top:4px}
+.cd{gap:6px;margin-top:14px}.cd div{padding:8px 2px 6px;gap:4px;box-shadow:0 2px 10px rgba(40,30,45,.05)}.cd b{width:40px;height:40px;font-size:15px}.cd span{font-size:11px}
+.dark{border-radius:24px;padding:14px;margin-top:14px}.dk-h{font-size:16px}.dk-h .arw{width:32px;height:32px}
+.dk-b{gap:14px;margin-top:8px}.dk-s{gap:8px;padding-inline-start:14px}.dk-s>span{grid-template-columns:28px auto;column-gap:8px}.dk-s i{width:28px;height:28px}.dk-s i svg.i{width:14px;height:14px}.dk-s b{font-size:15px}.dk-s small{font-size:11px}
+.ring text{font-size:18px}
+.sh{margin:22px 0 10px}.sh h2{font-size:20px}.see{font-size:13px;min-height:32px}
+.cnts{gap:6px;margin-bottom:10px}.cnts>span{font-size:13px;padding:3px 12px 3px 3px;gap:6px}.cnts b{min-width:28px;height:28px;font-size:13px}
+.wcard,.task,.tcard{border-radius:22px;padding:14px;margin-top:8px}
+.arw{width:34px;height:34px}.arw svg.i{width:15px;height:15px}
+.task .arw{top:12px;inset-inline-end:12px}.task b{font-size:16px;margin-top:10px}
+.pill{font-size:11px;padding:2px 9px}
+.tcard{gap:12px}.tc-t{width:42px}.tc-t b{font-size:20px}.tc-b>b{font-size:15px}.tc-f{margin-top:6px}
+.avs .av{width:26px;height:26px;font-size:11px}
+.calc{border-radius:24px;padding:12px 8px}.cal-h{gap:8px;padding:0 4px 6px}.cal-h b{font-size:15px}
+.ci{width:34px;height:34px}.ci svg.i{width:17px;height:17px}.nb{width:32px;height:32px}.nb svg.i{width:15px;height:15px}
+.cgrid{gap:4px 0}.cgrid button{width:34px;height:34px;font-size:13px}.cgrid .wd{font-size:11px;height:20px}.cgrid button.hit svg{width:12px;height:12px}
+.key{font-size:11px;gap:10px}
+.duo,.qgrid{gap:8px;margin-top:10px}.pcard{min-height:118px;border-radius:22px;padding:12px}.pcard .ci{width:34px;height:34px}.pcard b{font-size:15px;margin-top:10px}.pcard>span:last-child{font-size:12px}
+.blk{border-radius:22px;padding:10px 12px}
+.strip>button{width:96px;height:124px;border-radius:18px}
+.up-row{padding:8px 6px}.up-row p{font-size:14px}.up-row .av{width:32px;height:32px;font-size:13px}
+.ptop{min-height:56px;padding-top:calc(env(safe-area-inset-top) + 10px)}.ptitle{font-size:32px;margin-top:10px}
+.chips{gap:6px;margin-top:12px}.chips button{min-height:38px;font-size:13px;padding:0 14px}.chips button b{min-width:24px;height:24px;font-size:11px;margin-inline-start:-8px}
+.btn{min-height:46px;font-size:15px;padding:0 18px}
+.cat{border-radius:22px;margin-top:8px}.cat-h{gap:10px;padding:12px}.cat .ci{width:42px;height:42px}.cat .ci svg.i{width:20px;height:20px}.cat-t b{font-size:15px}.chev{width:28px!important;height:28px!important;padding:6px}
+.row .rt{padding:7px 6px;min-height:40px}.row .tt{font-size:15px}.chk{width:40px;height:40px}.chk i{width:21px;height:21px}.cnt{width:40px;font-size:12px}
+.g-row .av{width:36px;height:36px;font-size:14px}.st{min-height:32px;font-size:12px;padding:0 12px}
+nav{bottom:calc(env(safe-area-inset-bottom) + 6px);padding:0 16px}
+nav .in{padding:5px;border-radius:26px;max-width:420px}
+nav button{height:48px;border-radius:21px}nav button svg.i{width:20px;height:20px}nav button span{font-size:10.5px}
+.sheet{padding:8px 16px calc(env(safe-area-inset-bottom) + 20px)}.sh-h h3{font-size:19px}.sh-h .ib{width:36px;height:36px}
+.inp{min-height:46px;border-radius:23px;padding:10px 16px}
+.fld{margin-top:12px}.fld>span{font-size:13px}
+.mod{padding:18px;border-radius:28px}.mod>h3{font-size:19px}
+.ob .in{padding:22px 14px 16px;border-radius:30px}.obi{width:76px;height:76px;border-radius:20px}.ob h1{font-size:24px}
+.role{min-height:100px;border-radius:22px;padding:10px 6px}.role .av{width:42px;height:42px;font-size:16px}.role b{font-size:15px}
+.auth .hl{font-size:36px}
 </style>
 </head>
 <body>
@@ -411,7 +466,7 @@ function home(){
  const gy=S.guests.filter(g=>g.st==='yes').length;
  const cost=S.items.reduce((a,i)=>a+(Number(i.cost)||0),0);
  return hero()+
- `<button class="dark" data-act="tab" data-tab="progress"><span class="dk-h">وين وصلنـا؟ ${arrowBtn()}</span><span class="dk-b">${ringSvg(T?D/T:0,112,1)}<span class="dk-s">
+ `<button class="dark" data-act="tab" data-tab="progress"><span class="dk-h">وين وصلنـا؟ ${arrowBtn()}</span><span class="dk-b">${ringSvg(T?D/T:0,88,1)}<span class="dk-s">
   <span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></button>`+
  secH('مهامـك','mine')+
  `<div class="cnts"><span class="on"><b>${mo.length}</b>باقية</span><span><b>${myAll.length-mo.length}</b>خلصت</span><span><b>${myAll.length}</b>الكل</span></div>`+
@@ -427,7 +482,7 @@ const backBtn=()=>'';
 function progressV(){
  const {D,T}=totals();
  const rows=kids('').map(c=>{const p=prog(c.id);const pc=p.t?p.d/p.t:0;const icn=ICONS.includes(c.ic)?c.ic:'heart';return `<button class="crow" data-act="gocat" data-id="${esc(c.id)}"><span class="ci">${ic(icn)}</span><span style="flex:1"><b>${esc(c.t)}</b><span class="bar"><i style="width:${pc*100}%"></i></span></span><em>${p.d}/${p.t}</em></button>`}).join('');
- return pageTop('وين وصلنـا؟',`${D} من ${T} بند خلصت`,{back:1})+`<div class="dark static"><span class="dk-b">${ringSvg(T?D/T:0,112,1)}<span class="dk-s"><span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></div>
+ return pageTop('وين وصلنـا؟',`${D} من ${T} بند خلصت`,{back:1})+`<div class="dark static"><span class="dk-b">${ringSvg(T?D/T:0,88,1)}<span class="dk-s"><span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></div>
  <section class="wcard" style="margin-top:16px">${rows||'<p class="muted">ما فيه فئات بعد</p>'}</section>`}
 function upcomingV(){
  const up=upcoming();
@@ -626,25 +681,31 @@ function daySheet(ds){
   <button class="btn" style="width:100%;margin-top:14px" data-act="addappt" data-d="${ds}">${ic('plus')} أضيفي موعد في هذا اليوم</button></div></div>`);
   const L=$('#layer');L.querySelector('.scrim').onclick=e=>{if(e.target.hasAttribute('data-scrim'))closeLayer()};L.querySelector('[data-close]').onclick=closeLayer};
  fresh=true;sheet()}
+function photoInput(onDone){const i=document.createElement('input');i.type='file';i.accept='image/*';i.onchange=async()=>{const f=i.files[0];if(!f||!need()||!S.role)return;toast('جاري رفع الصورة…');try{const up=await assets.upload(f);if(safeId(up.id)){await w('roles/'+S.role,()=>db.doc('roles/'+S.role).update({photo:up.id}));logAct('حدّثت صورتها');toast('انحفظت الصورة');onDone&&onDone()}}catch(e){fail(e)}};i.click()}
 function meSheet(){
  sheet=()=>{const r=roleOf(S.role);
   paint(`<div class="scrim" data-scrim><div class="sheet" role="dialog" aria-label="مين أنا؟"><div class="grab"></div><div class="sh-h"><h3>مين أنا؟</h3><button class="ib" data-close aria-label="إغلاق">${ic('x')}</button></div>
-  ${r?`<div class="me-ph">${avHtml(S.role,'width:96px;height:96px;font-size:36px')}${assets?`<label class="btn soft" style="cursor:pointer">${ic('cam')} ${r.photo?'تغيير الصورة':'أضيفي صورة'}<input type="file" accept="image/*" id="m-ph" style="display:none"></label>`:''}${r.photo?'<button class="btn ghost" style="width:auto" data-rmph>إزالة</button>':''}</div>`:''}
-  <div class="roles">${S.roles.map(x=>`<button class="role ${x.id===S.role?'sel':''}" data-pick="${esc(x.id)}">${avHtml(x.id)}<b>${esc(x.name||x.label)}</b>${x.name&&x.name!==x.label?`<span class="muted">${esc(x.label)}</span>`:''}</button>`).join('')}</div></div></div>`);
+  <div class="me-card">${avHtml(S.role,'width:84px;height:84px;font-size:32px')}<button class="cam" data-ph aria-label="تغيير الصورة">${ic('cam')}</button>
+   <div class="me-t"><b>${esc(r?(r.name||r.label):'ما اخترتي دورك')}</b><span>${esc(r?r.label:'')}</span><small dir="ltr">${esc(me&&me.email||'')}</small></div></div>
+  ${r&&r.photo?'<button class="see" data-rmph style="display:block;margin:4px auto 0">إزالة الصورة</button>':''}
+  <p class="sec-t">غيّري دورك</p>
+  <div class="rlist">${S.roles.map(x=>`<button class="${x.id===S.role?'sel':''}" data-pick="${esc(x.id)}">${avHtml(x.id)}<span class="rl-t"><b>${esc(x.name||x.label)}</b><small>${esc(x.label)}</small></span>${x.id===S.role?ic('check'):''}</button>`).join('')}</div></div></div>`);
   const L=$('#layer');L.querySelector('.scrim').onclick=e=>{if(e.target.hasAttribute('data-scrim'))closeLayer()};L.querySelector('[data-close]').onclick=closeLayer;
-  L.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{setRole(b.dataset.pick);closeLayer()});
-  const ph=L.querySelector('#m-ph');if(ph)ph.onchange=async()=>{const f=ph.files[0];if(!f||!need())return;toast('جاري رفع الصورة…');try{const up=await assets.upload(f);if(safeId(up.id)){await w('roles/'+S.role,()=>db.doc('roles/'+S.role).update({photo:up.id}));logAct('حدّثت صورتها')}}catch(e){fail(e)}};
+  L.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{setRole(b.dataset.pick);meSheet()});
+  L.querySelector('[data-ph]').onclick=()=>photoInput();
   const rm=L.querySelector('[data-rmph]');if(rm)rm.onclick=()=>{if(need())w('roles/'+S.role,()=>db.doc('roles/'+S.role).update({photo:''}))}};
  fresh=true;sheet()}
-function onboarding(){
- const rl=S.roles.length?S.roles.map(r=>`<button class="role" data-role="${esc(r.id)}"><span class="av">${esc(String(r.name||r.label).slice(0,1))}</span><b>${esc(r.name||r.label)}</b>${r.name&&r.name!==r.label?`<span class="muted">${esc(r.label)}</span>`:''}</button>`).join(''):'<p class="muted">ما فيه أدوار بعد</p>';
- let d=$('#ob');
- if(d){d.querySelector('.roles').innerHTML=rl}else{
- d=document.createElement('div');d.className='ob';d.id='ob';
- d.innerHTML=`<div class="in" role="dialog" aria-label="اختيار الدور"><img class="obi" src="icon-512.png" alt=""><h1>مين معنـا؟</h1>
- <div class="roles">${rl}</div></div>`;
- document.body.append(d)}
- d.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{setRole(b.dataset.role);d.remove()})}
+function onboarding(step){
+ let d=$('#ob');if(!d){d=document.createElement('div');d.className='ob';d.id='ob';document.body.append(d)}
+ if(step!==2&&d.dataset.step==='2')return;
+ if(step===2){d.dataset.step='2';const r=roleOf(S.role);
+  d.innerHTML=`<div class="in" role="dialog" aria-label="صورتك"><h1>أهلًا ${esc(r?(r.name||r.label):'')} 🤍</h1><p class="psub" style="margin-bottom:16px">أضيفي صورتك عشان تطلع لأهلك في التحديثات والمواعيد</p>
+  <div class="me-card" style="justify-content:center">${avHtml(S.role,'width:96px;height:96px;font-size:36px')}<button class="cam" data-ph aria-label="أضيفي صورة">${ic('cam')}</button></div>
+  <button class="btn" style="width:100%;margin-top:18px" data-ph2>${ic('cam')} اختاري صورة</button><button class="btn soft" style="width:100%;margin-top:8px" data-done>${r&&r.photo?'تم':'لاحقًا'}</button></div>`;
+  const go=()=>photoInput(()=>onboarding(2));d.querySelector('[data-ph]').onclick=go;d.querySelector('[data-ph2]').onclick=go;d.querySelector('[data-done]').onclick=()=>d.remove();return}
+ const rl=S.roles.length?S.roles.map(r=>`<button class="role" data-role="${esc(r.id)}">${avHtml(r.id)}<b>${esc(r.name||r.label)}</b>${r.name&&r.name!==r.label?`<span class="muted">${esc(r.label)}</span>`:''}</button>`).join(''):'<p class="muted">لحظات…</p>';
+ d.innerHTML=`<div class="in" role="dialog" aria-label="مين أنا؟"><img class="obi" src="icon-512.png" alt=""><h1>مين أنـا؟</h1><p class="psub">اختاري دورك</p><div class="roles">${rl}</div></div>`;
+ d.querySelectorAll('[data-role]').forEach(b=>b.onclick=()=>{setRole(b.dataset.role);onboarding(2)})}
 function setRole(r){S.role=r;ls.set('malka-role',r);if(db&&uid)db.doc(`data/users/${uid}/profile`).set({role:r}).catch(()=>{});render()}
 
 /* ---------- events ---------- */
@@ -757,13 +818,13 @@ function authScreen(mode='in',msg=''){
    if(mode==='in'){const{error}=await sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value});if(error)return er('الإيميل أو كلمة السر غلط')}
    if(mode==='up'){const{data,error}=await sb.auth.signUp({email:f.e.value.trim(),password:f.p.value});if(error)return er(/registered/i.test(error.message)?'الإيميل هذا مسجل، ادخلي من «دخول»':'ما قدرنا نسوي الحساب: '+error.message);if(!data.session){const{error:e2}=await sb.auth.signInWithPassword({email:f.e.value.trim(),password:f.p.value});if(e2)return er('انسوّى الحساب بس يحتاج تأكيد الإيميل، كلمي شهد')}}
    if(mode!=='in'){const{data:ok,error}=await sb.rpc('join_family',{c:f.c.value});if(error||!ok)return er('رمز العائلة غلط')}
-   boot()}catch(x){er('صار خطأ في الاتصال، جربي مرة ثانية')}}}
+   ls.set('eng-had','1');if(mode!=='in')S.fresh=true;boot()}catch(x){er('صار خطأ في الاتصال، جربي مرة ثانية')}}}
 async function boot(){
  if(!window.supabase){$('#app').innerHTML='<div class="wcard emptyc" style="margin-top:80px"><p>ما قدرنا نحمّل التطبيق، تأكدي من الإنترنت وافتحيه مرة ثانية</p></div>';return}
  if(SUPA_KEY.startsWith('__'))return void($('#app').innerHTML='<div class="wcard emptyc" style="margin-top:80px"><p>باقي مفتاح Supabase</p></div>');
  sb=sb||supabase.createClient(SUPA_URL,SUPA_KEY,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'shahd-engagement'}});
  const{data:{session}}=await sb.auth.getSession();
- if(!session)return authScreen('in');
+ if(!session)return authScreen((matchMedia('(display-mode: standalone)').matches||navigator.standalone||ls.get('eng-had'))?'in':'up');
  me=session.user;uid=me.id;
  const{data:mem,error}=await sb.rpc('is_member');
  if(error&&!navigator.onLine){}else if(!mem)return authScreen('code');
