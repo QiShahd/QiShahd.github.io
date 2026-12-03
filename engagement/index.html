@@ -326,6 +326,8 @@ nav button{height:48px;border-radius:21px}nav button svg.i{width:20px;height:20p
 .ob .in{padding:22px 14px 16px;border-radius:30px}.obi{width:76px;height:76px;border-radius:20px}.ob h1{font-size:24px}
 .role{min-height:100px;border-radius:22px;padding:10px 6px}.role .av{width:42px;height:42px;font-size:16px}.role b{font-size:15px}
 .auth .hl{font-size:36px}
+.sheet{max-height:86dvh;padding-bottom:calc(env(safe-area-inset-bottom) + 34px)}
+.mod{max-height:86dvh}
 </style>
 </head>
 <body>
@@ -793,7 +795,7 @@ function docRef(path){const col=path.split('/')[0];return{id:path.split('/').pop
 function colRef(col){return Object.assign(query(col),{path:col,doc:id=>docRef(col+'/'+(id||newId())),async add(d){const r=docRef(col+'/'+newId());await r.set(d);return r}})}
 let fetching=null;
 async function fetchAll(){if(fetching)return fetching;fetching=(async()=>{try{const rows=[];for(let from=0;;from+=1000){const{data,error}=await sb.from('docs').select('path,col,data').range(from,from+999);if(error)throw error;rows.push(...data);if(data.length<1000)break}
- DS.rows=new Map(rows.map(r=>[r.path,{col:r.col,data:r.data||{}}]));DS.ready=true;S.live=true;notify()}catch(e){console.warn(e);S.live=false;render()}finally{fetching=null}})();return fetching}
+ DS.rows=new Map(rows.map(r=>[r.path,{col:r.col,data:r.data||{}}]));DS.ready=true;S.live=true;notify()}catch(e){console.warn(e);S.live=false;toast('ما قدرنا نجيب البيانات، جربي تفتحين التطبيق مرة ثانية');render()}finally{fetching=null}})();return fetching}
 async function shrink(file){try{if(!/^image\//.test(file.type)||file.type==='image/gif')return file;const bm=await createImageBitmap(file);const M=1800,k=Math.min(1,M/Math.max(bm.width,bm.height));if(k===1&&file.size<700e3)return file;
  const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch(e){return file}}
 const photoStore={async upload(file){const b=await shrink(file);const id=newId();const{error}=await sb.storage.from('photos').upload(id,b,{contentType:b.type||'image/jpeg',cacheControl:'31536000',upsert:false});if(error)throw mapErr(error);return{id}}};
