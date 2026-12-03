@@ -354,6 +354,13 @@ nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{f
 .sh-h .ib svg.i,.ib svg.i{width:15px;height:15px}
 .me-card .cam svg.i{width:13px;height:13px}
 .inp{font-weight:400}
+.hdl{flex:none;width:30px;height:40px;display:grid;place-items:center;color:var(--mute);touch-action:none;cursor:grab}
+.hdl svg.i{width:16px;height:16px}
+.cat{position:relative}.chdl{position:absolute;top:10px;inset-inline-end:46px;z-index:2;background:var(--bg);border-radius:12px}
+.rbar{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:5;display:flex;align-items:center;gap:8px;background:var(--ink);color:#fff;border-radius:20px;padding:8px 8px 8px 12px;margin-top:10px;font-size:13px}
+.rbar span{flex:1}.rbar .btn{min-height:34px;background:#fff;color:var(--ink);padding:0 14px}
+.sortable-ghost{opacity:.35}.sortable-fallback{opacity:.95!important;box-shadow:0 12px 30px rgba(30,20,35,.18);border-radius:16px;background:#fff}
+.sortable-chosen .row{background:var(--bg);border-radius:14px}
 </style>
 </head>
 <body>
@@ -383,6 +390,7 @@ nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{f
  <symbol id="i-bell" viewBox="0 0 48 48"><path d="M12 34V22a12 12 0 0 1 24 0v12l3 4H9z"/><path d="M20 42a4 4 0 0 0 8 0"/></symbol>
  <symbol id="i-arrow" viewBox="0 0 48 48"><path d="M13 13l22 22M34 13H13v21"/></symbol>
  <symbol id="i-back" viewBox="0 0 48 48"><path d="M10 24h28M28 14l10 10-10 10"/></symbol>
+ <symbol id="i-grip" viewBox="0 0 48 48"><path d="M13 17h22M13 24h22M13 31h22"/></symbol>
  <symbol id="i-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><path d="M24 5v6M24 37v6M5 24h6M37 24h6M10.5 10.5l4.2 4.2M33.3 33.3l4.2 4.2M10.5 37.5l4.2-4.2M33.3 14.7l4.2-4.2"/></symbol>
  <symbol id="i-plus" viewBox="0 0 48 48"><path d="M24 10v28M10 24h28"/></symbol>
  <symbol id="i-x" viewBox="0 0 48 48"><path d="M13 13l22 22M35 13L13 35"/></symbol>
@@ -399,6 +407,7 @@ nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{f
 <input type="file" id="gfile" accept="image/*" multiple hidden>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -543,8 +552,8 @@ function meta(it){
  return m.length?`<span class="meta">${m.join('')}</span>`:''}
 function rowHtml(it,depth,flat){
  const k=kids(it.id),grp=k.length>0,p=grp?prog(it.id):null;
- const inner=!flat&&grp?`<div class="kids">${k.filter(visible).map(c=>rowHtml(c,depth+1)).join('')}</div>`:'';
- return `<div class="row ${it.done?'done':''} ${grp?'grp':''}">${grp?`<span class="cnt">${p.d}/${p.t}</span>`:`<button class="chk" data-act="toggle" data-id="${esc(it.id)}" aria-label="تم"><i>${it.done?ic('check'):''}</i></button>`}<button class="rt" data-act="open" data-id="${esc(it.id)}"><span class="tt">${esc(it.t||'بدون اسم')}</span>${meta(it)}</button></div>${inner}`}
+ const inner=!flat&&grp?`<div class="kids sl" data-p="${esc(it.id)}">${k.filter(visible).map(c=>rowHtml(c,depth+1)).join('')}</div>`:'';
+ return `<div class="it" data-id="${esc(it.id)}"><div class="row ${it.done?'done':''} ${grp?'grp':''}">${S.reorder&&S.tab==='prep'?`<span class="hdl" aria-label="اسحبي للترتيب">${ic('grip')}</span>`:''}${grp?`<span class="cnt">${p.d}/${p.t}</span>`:`<button class="chk" data-act="toggle" data-id="${esc(it.id)}" aria-label="تم"><i>${it.done?ic('check'):''}</i></button>`}<button class="rt" data-act="open" data-id="${esc(it.id)}"><span class="tt">${esc(it.t||'بدون اسم')}</span>${meta(it)}</button></div>${inner}</div>`}
 function photos(){
  const g=S.gallery.filter(x=>safeId(x.img)).sort((a,b)=>(b.at||0)-(a.at||0)).map(x=>({img:x.img,src:'g',id:x.id,t:x.cap||'',cat:x.cat||'',by:x.by||''}));
  const it=S.items.flatMap(i=>(i.imgs||[]).filter(safeId).map(im=>{const rt=rootOf(i);return{img:im,src:'i',id:i.id,t:i.t,cat:rt?rt.id:'',by:''}}));
@@ -577,9 +586,10 @@ function prep(){
  const cats=kids('').filter(visible);
  return pageTop('التجهيـزات','اضغطي على أي بند تضيفين له صور إلهامية، حسابات، موعد أو تكلفة',{add:'data-act="addcat"'})+
  `<div class="chips">${F.map(([k,l])=>`<button data-act="filter" data-f="${k}" aria-pressed="${S.filter===k}"><b>${cnt[k]}</b>${l}</button>`).join('')}</div>
- ${cats.length?cats.map(c=>{const p=prog(c.id),o=S.open.has(c.id)||S.filter!=='all';const icn=ICONS.includes(c.ic)?c.ic:'heart';
-  return `<section class="cat" ${o?'open':''}><button class="cat-h" data-act="fold" data-id="${esc(c.id)}" aria-expanded="${o}"><span class="ci">${ic(icn)}</span><span class="cat-t"><b>${esc(c.t)}</b><span class="muted">${p.d} من ${p.t}${c.who?' · '+esc(roleName(c.who)):''}</span><span class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></span></span><span class="arw chev">${ic('chev')}</span></button>
-  ${o?`<div class="cat-b">${kids(c.id).filter(visible).map(i=>rowHtml(i,0)).join('')}<div class="add-row"><button class="btn soft" style="flex:1" data-act="additem" data-p="${esc(c.id)}">${ic('plus')} بند جديد</button><button class="btn soft" data-act="open" data-id="${esc(c.id)}" aria-label="تعديل الفئة">${ic('edit')}</button></div></div>`:''}</section>`}).join(''):`<div class="empty">${ic('list')}ما فيه شي هنا</div>`}`}
+ ${S.reorder?`<div class="rbar">${ic('grip')}<span>اسحبي البنود والفئات من علامة ≡ عشان ترتبينها</span><button class="btn" data-act="reorder">تم</button></div>`:''}
+ <div class="sl cats" data-p="">${cats.length?cats.map(c=>{const p=prog(c.id),o=S.open.has(c.id)||S.filter!=='all';const icn=ICONS.includes(c.ic)?c.ic:'heart';
+  return `<section class="cat it" data-id="${esc(c.id)}" ${o?'open':''}>${S.reorder?`<span class="hdl chdl" aria-label="اسحبي للترتيب">${ic('grip')}</span>`:''}<button class="cat-h" data-act="fold" data-id="${esc(c.id)}" aria-expanded="${o}"><span class="ci">${ic(icn)}</span><span class="cat-t"><b>${esc(c.t)}</b><span class="muted">${p.d} من ${p.t}${c.who?' · '+esc(roleName(c.who)):''}</span><span class="bar"><i style="width:${p.t?p.d/p.t*100:0}%"></i></span></span><span class="arw chev">${ic('chev')}</span></button>
+  ${o?`<div class="cat-b"><div class="sl" data-p="${esc(c.id)}">${kids(c.id).filter(visible).map(i=>rowHtml(i,0)).join('')}</div><div class="add-row"><button class="btn soft" style="flex:1" data-act="additem" data-p="${esc(c.id)}">${ic('plus')} بند جديد</button><button class="btn soft" data-act="reorder" aria-label="ترتيب">${ic('grip')}</button><button class="btn soft" data-act="open" data-id="${esc(c.id)}" aria-label="تعديل الفئة">${ic('edit')}</button></div></div>`:''}</section>`}).join(''):`<div class="empty">${ic('list')}ما فيه شي هنا</div>`}</div>`}
 function mine(){
  const r=roleOf(S.role);const mineTop=S.items.filter(i=>i.who===S.role&&!(i.p&&byId(i.p)&&byId(i.p).who===S.role)).sort((a,b)=>(a.o||0)-(b.o||0));
  const groups={};mineTop.forEach(i=>{const rt=rootOf(i);const k=rt?rt.id:'_';(groups[k]=groups[k]||[]).push(i)});
@@ -601,11 +611,22 @@ function program(){
   return `<div class="sh"><h2><span class="pill pk">${n}</span> ${title}</h2><button class="see" data-act="addev" data-side="${side}">+ فقرة</button></div>${ev.length?ev.map(e=>`<button class="tcard" data-act="editev" data-id="${esc(e.id)}"><span class="tc-t"><b dir="ltr" style="font-size:17px">${esc(e.tm||'--:--')}</b><i></i></span><span class="tc-b"><b>${esc(e.t)}</b>${e.note?`<span class="muted">${esc(e.note)}</span>`:''}${e.who?`<span class="tc-f"><span class="avs">${avHtml(e.who)}</span><span class="muted">${esc(roleName(e.who))}</span></span>`:''}</span></button>`).join(''):`<div class="wcard emptyc"><p>أضيفي أول فقرة</p></div>`}`};
  return pageTop('فقـرات اليوم','الترتيب حسب الوقت تلقائيًا',{back:1,add:'data-act="addev" data-side="m"'})+sec('m','عقد القران','أولًا')+sec('w','حفل الملكة','بعده')}
 const TABS=[['home','الملخص','home'],['prep','التجهيزات','list'],['upcoming','مواعيدنا','cal'],['mine','مهامك','me']];
+function makeSortable(root){
+ if(!window.Sortable||!root)return;
+ root.querySelectorAll('.sl').forEach(el=>{Sortable.create(el,{handle:'.hdl',draggable:'.it',animation:160,delay:0,forceFallback:true,fallbackTolerance:3,group:'g'+Math.random(),
+  onStart:()=>{S.dragging=true},
+  onEnd:()=>{S.dragging=false;saveOrder(el);if(S.pendingRender){S.pendingRender=false;render()}}})})}
+function saveOrder(el){
+ if(!need())return;const ids=[...el.children].filter(c=>c.classList.contains('it')).map(c=>c.dataset.id);let ch=0;
+ ids.forEach((id,i)=>{const it=byId(id);const no=(i+1)*10;if(it&&it.o!==no){ch++;upItem(id,{o:no})}});
+ if(ch){const p=el.dataset.p;logAct(p?`رتّبت بنود ${nm(byId(p)?.t)}`:'رتّبت الفئات')}}
 function render(){
+ if(S.dragging){S.pendingRender=true;return}
  const v={home,prep,guests,program,mine,progress:progressV,upcoming:upcomingV,updates:updatesV,gallery:galleryV}[S.tab]||home;
  $('#app').innerHTML=v();
  $('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-tab="${k}" ${(S.tab===k||(k==='home'&&['progress','program','updates','guests','gallery'].includes(S.tab)))?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
  tick();
+ if(S.reorder&&S.tab==='prep')makeSortable($('#app'));
  if(S.tab==='updates'&&S.log.length)ls.set('malka-seen',String(Math.max(+ls.get('malka-seen')||0,S.log[0].at)));
  if(!S.role&&S.loaded.roles)onboarding();
  if(sheet&&!document.querySelector('#layer .sheet')?.contains(document.activeElement))sheet()}
@@ -655,11 +676,11 @@ function openItem(id){
   ${links.map((l,i)=>{const u=String(l&&l.u||'');const ln=/^https:\/\//.test(u)?`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(u.replace(/^https:\/\/(www\.)?/,''))}</a>`:esc(u);return `<div class="lnk"><span class="tx">${ln}</span><label class="okc"><input type="checkbox" data-okl="${i}" ${l&&l.ok?'checked':''}> تواصلنا</label><button class="ib" data-rml="${i}" aria-label="حذف">${ic('x')}</button></div>`}).join('')}
   <div class="add-row"><input class="inp" id="f-link" placeholder="@الحساب أو رابط https://" dir="ltr"><button class="btn soft" data-addlink>${ic('plus')}</button></div>
   <p class="sec-t">${isCat?'البنود':'بنود فرعية'}</p>
-  ${k.map(c=>`<div class="row ${c.done?'done':''}">${kids(c.id).length?`<span class="cnt">${prog(c.id).d}/${prog(c.id).t}</span>`:`<button class="chk" data-act="toggle" data-id="${esc(c.id)}" aria-label="تم"><i>${c.done?ic('check'):''}</i></button>`}<button class="rt" data-go="${esc(c.id)}"><span class="tt">${esc(c.t)}</span>${meta(c)}</button></div>`).join('')}
+  <div class="sl" data-p="${esc(id)}">${k.map(c=>`<div class="it" data-id="${esc(c.id)}"><div class="row ${c.done?'done':''}"><span class="hdl" aria-label="اسحبي للترتيب">${ic('grip')}</span>${kids(c.id).length?`<span class="cnt">${prog(c.id).d}/${prog(c.id).t}</span>`:`<button class="chk" data-act="toggle" data-id="${esc(c.id)}" aria-label="تم"><i>${c.done?ic('check'):''}</i></button>`}<button class="rt" data-go="${esc(c.id)}"><span class="tt">${esc(c.t)}</span>${meta(c)}</button></div></div>`).join('')}</div>
   <div class="add-row"><input class="inp" id="f-sub" placeholder="بند فرعي جديد"><button class="btn soft" data-addsub>${ic('plus')}</button></div>
   <div class="acts">${it.p?`<button class="btn soft" data-go="${esc(it.p)}">رجوع للأعلى</button>`:''}<button class="btn del" data-delitem>حذف ${isCat?'الفئة':'البند'}</button></div>
   </div></div>`);
-  const L=$('#layer');const val=s=>L.querySelector(s);
+  const L=$('#layer');const val=s=>L.querySelector(s);makeSortable(L);
   const msg=(key,v)=>({t:`غيّرت اسم ${nm(it.t)} إلى ${nm(v)}`,done:`${v?'خلّصت':'رجّعت'} ${nm(it.t)}${v?'':' لغير منجز'}`,who:v===S.role?`حطت نفسها مسؤولة عن ${nm(it.t)}`:v?`حطت ${roleName(v)} مسؤولة عن ${nm(it.t)}`:`شالت المسؤولة عن ${nm(it.t)}`,pri:`خلّت ${nm(it.t)} ${v===2?'ثانوي':'أساسي'}`,date:v?`حطت موعد ${nm(it.t)} يوم ${fmtShort(pd(v))}`:`شالت موعد ${nm(it.t)}`,note:`عدّلت ملاحظات ${nm(it.t)}`,cost:`سجلت تكلفة ${nm(it.t)}`}[key]);
   const bind=(sel,key,fn=v=>v)=>{const e=val(sel);if(e)e.onchange=()=>{const v=fn(e.type==='checkbox'?e.checked:e.value.trim());if(JSON.stringify(v)!==JSON.stringify(it[key]??'')){upItem(id,{[key]:v});const m=msg(key,v);if(m)logAct(m)}}};
   bind('#f-t','t');bind('#f-done','done');bind('#f-who','who');bind('#f-pri','pri',Number);bind('#f-ic','ic');bind('#f-date','date');bind('#f-note','note');bind('#f-cost','cost',v=>{const n2=Number(String(v).replace(/[^\d.]/g,''));return n2||0});
@@ -739,9 +760,10 @@ function setRole(r){S.role=r;ls.set('malka-role',r);if(db&&uid)db.doc(`data/user
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
- if(a==='tab'){S.tab=b.dataset.tab;closeLayer();render();scrollTo(0,0)}
+ if(a==='tab'){S.tab=b.dataset.tab;S.reorder=false;closeLayer();render();scrollTo(0,0)}
  else if(a==='settings')settingsSheet();
  else if(a==='me')meSheet();
+ else if(a==='reorder'){S.reorder=!S.reorder;if(S.reorder){S.filter='all';if(!window.Sortable)toast('ما قدرنا نحمّل أداة الترتيب، تأكدي من الإنترنت')}render()}
  else if(a==='addphoto'){const f=document.getElementById('gfile');if(f&&assets)f.click();else toast('إضافة الصور متاحة للمحررات فقط')}
  else if(a==='ph'){const p=(S.galList||[])[+b.dataset.i];if(p)openPhoto(p)}
  else if(a==='gc'){S.gcat=b.dataset.v;render()}
