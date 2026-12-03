@@ -12,25 +12,24 @@
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style id="fontface"></style>
 <style>
-@font-face{font-family:'Thmanyah Serif Text';src:url('fonts/thmanyah-serif-500.woff') format('woff');font-weight:500;font-display:swap}
-@font-face{font-family:'Thmanyah Serif Text';src:url('fonts/thmanyah-serif-700.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyah-sans-light.woff') format('woff');font-weight:100 349;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyah-sans-regular.woff') format('woff');font-weight:350 449;font-display:swap}
+@font-face{font-family:'Thmanyah Sans';src:url('fonts/thmanyah-sans-medium.woff') format('woff');font-weight:450 1000;font-display:swap}
 @font-face{font-family:'Thmanyah Serif Text';src:url('fonts/thmanyah-serif-900.woff') format('woff');font-weight:900;font-display:swap}
 /* VOICE  calm, modern productivity app — her references: soft haze, black accents, pastel cards
    IDEA   a family planner that feels like a polished task app built just for her ملكة
    PICTURE dark progress card with a lime ring; big two-line "Shahd's Engagement" headline
    COLOUR off-white #f4f3f5 + top haze of blush/lavender/peach; ink #1d1b1c; pastel sage, blush, champagne, lilac cards
-   TYPE   Readex Pro (Thmanyah once uploaded); light + bold pairing on big titles
+   TYPE   Thmanyah Sans Light for text, Thmanyah Serif Text Black for titles; light + bold pairing on big titles
    LAYOUT phone column; white pill nav with a black active pill; sheets with white pill inputs */
 :root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
 --bg:#f4f3f5;--card:#fff;--ink:#1d1b1c;--mute:#87828a;--ln:#ecebee;
 --sage:#dfe8cf;--pink:#f8d6de;--champ:#f3e5d2;--lav:#ecdcf3;--lime:#cfe08f;--rose:#c87d87;--gold:#b8955a;
 --pk2:#fbe8ec;--gr:#eef3e3;--gri:#5f6a4b;--thyme:#6b7556;
 --sh:0 6px 22px rgba(40,30,45,.06);
---f:'Readex Pro','IBM Plex Sans Arabic',system-ui,sans-serif;--fd:var(--f);--fh:'Thmanyah Serif Text','Readex Pro',serif}
+--f:'Thmanyah Sans',system-ui,-apple-system,sans-serif;--fd:var(--f);--fh:'Thmanyah Serif Text','Thmanyah Sans',serif}
 .ptitle,.sh h2,.dk-h,.ob h1,.sh-h h3,.mod>h3,.wcard>h3,.pcard b,.cal-h b{font-family:var(--fh)!important;font-weight:900!important}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f);overflow-x:clip;-webkit-tap-highlight-color:transparent}
@@ -328,6 +327,33 @@ nav button{height:48px;border-radius:21px}nav button svg.i{width:20px;height:20p
 .auth .hl{font-size:36px}
 .sheet{max-height:86dvh;padding-bottom:calc(env(safe-area-inset-bottom) + 34px)}
 .mod{max-height:86dvh}
+/* Thmanyah Sans, lighter and smaller */
+body{font-size:14px;font-weight:300;line-height:1.6}
+b,strong,h1,h2,h3{font-weight:500}
+.hl span{font-weight:300}.hl b{font-weight:500}.hl{font-size:32px}
+svg.i{width:1em;height:1em;stroke-width:2.2}
+.icb{width:38px;height:38px}.icb svg.i{width:16px;height:16px}
+.top .hi .av{width:38px;height:38px;font-size:14px}.top .hi b{font-size:15px}
+.cd b{width:38px;height:38px;font-size:14px;font-weight:500}
+.dk-h{font-size:15px}.dk-s b{font-size:14px;font-weight:500}.dk-s i svg.i{width:12px;height:12px}.dk-h .arw{width:30px;height:30px}
+.ring text{font-size:17px;font-weight:500}
+.sh h2{font-size:19px}.ptitle{font-size:30px}
+.arw{width:30px;height:30px}.arw svg.i{width:13px;height:13px}
+.task b{font-size:15px;font-weight:400}.tc-b>b{font-size:14px;font-weight:400}.tc-t b{font-size:18px;font-weight:500}
+.ci{width:30px;height:30px}.ci svg.i{width:15px;height:15px}
+.cat .ci{width:38px;height:38px}.cat .ci svg.i{width:17px;height:17px}.cat-t b{font-size:14px;font-weight:500}
+.pcard .ci{width:30px;height:30px}.pcard b{font-size:14px}
+.row .tt{font-size:14px;font-weight:400}.row.grp>.rt .tt{font-weight:500}.chk i{width:20px;height:20px}.chk i svg.i{width:12px;height:12px}
+.chips button{font-size:12.5px;min-height:36px}.cnts>span{font-size:12.5px}
+.cgrid button{font-size:12.5px;width:32px;height:32px}
+.cal-h b{font-size:14px}.nb{width:30px;height:30px}.nb svg.i{width:13px;height:13px}
+nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{font-size:10px}
+.btn{font-size:14px;font-weight:500;min-height:44px}
+.chip,.pill{font-weight:400}
+.empty svg{width:36px;height:36px}
+.sh-h .ib svg.i,.ib svg.i{width:15px;height:15px}
+.me-card .cam svg.i{width:13px;height:13px}
+.inp{font-weight:400}
 </style>
 </head>
 <body>
