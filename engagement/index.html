@@ -368,6 +368,9 @@ nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{f
 .g-row{position:relative}.g-br{position:absolute;top:0;bottom:50%;width:10px;border-inline-start:1.5px solid var(--ln);border-bottom:1.5px solid var(--ln);border-end-start-radius:8px}
 .mod .pick{max-height:220px;overflow-y:auto;padding:2px}
 .mod .pick label{min-height:38px;padding:2px 12px;font-size:13px}
+.gdot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}.gdot.big{width:10px;height:10px;margin-inline-end:2px}
+.gcount{font-size:12px;font-weight:500;border-radius:99px;padding:1px 10px}
+.gsec .g-row{gap:8px}
 </style>
 </head>
 <body>
@@ -425,6 +428,7 @@ const nf=new Intl.NumberFormat('ar-SA-u-nu-latn');
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const REL=['ماما','أختي','جدتي','عمة','زوجة عم','بنت عم','بنت عمة','زوجة ولد عمة','خالة','زوجة خال','بنت خالة','بنت خال','بنت بنت خالة','زوجة ولد خالة','صديقة','أهل العريس','أخرى'];
 const GGROUPS=[['mine','عائلتي',['جدتي','ماما','أختي']],['abd','باعبدالله',['عمة','زوجة عم','بنت عم','بنت عمة','زوجة ولد عمة']],['khn','الخنبشي',['خالة','زوجة خال','بنت خالة','بنت خال','بنت بنت خالة','زوجة ولد خالة']],['fr','صديقاتي',['صديقة']],['groom','أهل العريس',['أهل العريس','أخرى']],['none','لسا ما تحددت القرابة',['']]];
+const GCOL={mine:['#f6cfd8','#b45d73'],abd:['#d9e6c3','#5f7448'],khn:['#e3d3f0','#7a5a97'],fr:['#f6e2c6','#9a7445'],groom:['#cfe1ee','#4f7590'],none:['#e9e6ea','#8b8286']};
 const gGroup=g=>(GGROUPS.find(x=>x[2].includes(g.rel||''))||GGROUPS[5])[0];
 const GMARK=[['','بدون'],['mom','أم العريس'],['sis','أخت العريس']];
 const GUEST_SEED=[{"id": "g01", "n": "أمي", "tier": "كبار أ", "note": "", "o": 1}, {"id": "g02", "n": "أماه", "tier": "كبار أ", "note": "", "o": 2}, {"id": "g03", "n": "ماما", "tier": "كبار أ", "note": "", "o": 3}, {"id": "g04", "n": "ع. فايزة", "tier": "كبار أ", "note": "", "o": 4}, {"id": "g05", "n": "ع. هدى", "tier": "كبار أ", "note": "", "o": 5}, {"id": "g06", "n": "ع. هناء", "tier": "كبار أ", "note": "", "o": 6}, {"id": "g07", "n": "ع. زهرة", "tier": "كبار أ", "note": "", "o": 7}, {"id": "g08", "n": "ع. سلوى", "tier": "كبار أ", "note": "", "o": 8}, {"id": "g09", "n": "خ. فاطمة", "tier": "كبار أ", "note": "", "o": 9}, {"id": "g10", "n": "خ. عيشه", "tier": "كبار أ", "note": "", "o": 10}, {"id": "g11", "n": "خ. هدى", "tier": "كبار أ", "note": "", "o": 11}, {"id": "g12", "n": "خ. هناء بادهري", "tier": "كبار أ", "note": "", "o": 12}, {"id": "g13", "n": "إيمان باهبري", "tier": "كبار أ", "note": "", "o": 13}, {"id": "g14", "n": "ندى باهبري", "tier": "كبار أ", "note": "💀", "o": 14}, {"id": "g15", "n": "أسيل", "tier": "كبار ب", "note": "", "o": 15}, {"id": "g16", "n": "عالية", "tier": "كبار ب", "note": "", "o": 16}, {"id": "g17", "n": "منال", "tier": "كبار ب", "note": "", "o": 17}, {"id": "g18", "n": "أسماء", "tier": "كبار ب", "note": "", "o": 18}, {"id": "g19", "n": "ولاء", "tier": "كبار ب", "note": "", "o": 19}, {"id": "g20", "n": "رزان", "tier": "كبار ب", "note": "", "o": 20}, {"id": "g21", "n": "روان", "tier": "كبار ب", "note": "", "o": 21}, {"id": "g22", "n": "وديان", "tier": "كبار ب", "note": "", "o": 22}, {"id": "g23", "n": "أفنان", "tier": "كبار ب", "note": "", "o": 23}, {"id": "g24", "n": "إسراء", "tier": "كبار ب", "note": "", "o": 24}, {"id": "g25", "n": "أمل", "tier": "كبار ب", "note": "", "o": 25}, {"id": "g26", "n": "ريم", "tier": "كبار ب", "note": "", "o": 26}, {"id": "g27", "n": "ابتهال", "tier": "كبار ب", "note": "", "o": 27}, {"id": "g28", "n": "رنيم", "tier": "كبار ب", "note": "", "o": 28}, {"id": "g29", "n": "غدير", "tier": "كبار ب", "note": "💀", "o": 29}, {"id": "g30", "n": "غادة", "tier": "كبار ب", "note": "💀", "o": 30}, {"id": "g31", "n": "بيان", "tier": "كبار ب", "note": "", "o": 31}, {"id": "g32", "n": "خلود", "tier": "كبار ب", "note": "", "o": 32}, {"id": "g33", "n": "أمل", "tier": "كبار ب", "note": "", "o": 33}, {"id": "g34", "n": "تالا", "tier": "صغار أ", "note": "", "o": 34}, {"id": "g35", "n": "رنا", "tier": "صغار أ", "note": "", "o": 35}, {"id": "g36", "n": "دانة", "tier": "صغار أ", "note": "", "o": 36}, {"id": "g37", "n": "يارا", "tier": "صغار أ", "note": "", "o": 37}, {"id": "g38", "n": "البتول", "tier": "صغار أ", "note": "", "o": 38}, {"id": "g39", "n": "ديما", "tier": "صغار أ", "note": "", "o": 39}, {"id": "g40", "n": "روز", "tier": "صغار أ", "note": "", "o": 40}, {"id": "g41", "n": "لمى", "tier": "صغار أ", "note": "", "o": 41}, {"id": "g42", "n": "جنى", "tier": "صغار ب", "note": "", "o": 42}, {"id": "g43", "n": "غيداء", "tier": "صغار ب", "note": "", "o": 43}, {"id": "g44", "n": "سارة", "tier": "صغار ب", "note": "", "o": 44}, {"id": "g45", "n": "جمانة", "tier": "صغار ب", "note": "", "o": 45}, {"id": "g46", "n": "يارا", "tier": "صغار ب", "note": "", "o": 46}, {"id": "g47", "n": "شموخ", "tier": "صغار ب", "note": "", "o": 47}, {"id": "g48", "n": "لينا", "tier": "صغار ب", "note": "", "o": 48}, {"id": "g49", "n": "عالية", "tier": "صغار ب", "note": "", "o": 49}];
@@ -618,14 +622,15 @@ function guests(){
  const gc=k=>S.guests.filter(g=>(g.st||'todo')===k).length;
  const {kidsOf,isKid}=gTree();
  const cnt=g=>1+(kidsOf[g.id]||[]).reduce((a,c)=>a+cnt(c),0);
- const groups=GGROUPS.map(([k,t])=>[k,t,S.guests.filter(g=>!isKid(g)&&gGroup(g)===k).sort((a,b)=>REL.indexOf(a.rel)-REL.indexOf(b.rel)||(a.o||0)-(b.o||0))]).filter(x=>x[2].length);
+ const groups=GGROUPS.map(([k,t])=>[k,t,S.guests.filter(g=>!isKid(g)&&gGroup(g)===k).sort((a,b)=>(a.o||0)-(b.o||0))]).filter(x=>x[2].length);
  const show=S.gf==='الكل'?groups:groups.filter(x=>x[0]===S.gf);
- const row=(g,d=0)=>{const st=ST.find(s=>s[0]===(g.st||'todo'))||ST[0];const mk=GMARK.find(m=>m[0]===g.gm&&m[0]);const k=kidsOf[g.id]||[];const op=S.gopen.has(g.id);
-  return `<div class="g-row" style="padding-inline-start:${d*22}px">${d?`<i class="g-br" style="inset-inline-start:${d*22-14}px"></i>`:''}<span class="av">${esc(String(g.n||'؟').slice(0,1))}</span><span class="nm">${k.length?`<button class="g-tg" data-act="gkids" data-id="${esc(g.id)}" aria-expanded="${op}">`:''}<b>${esc(g.n)}${mk?` <span class="gm">${ic('rings')}${esc(mk[1])}</span>`:''}${k.length?` <span class="gk">${k.length===1?'بنت وحدة':k.length===2?'بنتين':k.length+(k.length<11?' بنات':' بنت')} ${ic('chev')}</span>`:''}</b>${k.length?'</button>':''}<span class="muted">${g.rel?esc(g.rel):`<button class="setrel" data-act="editguest" data-id="${esc(g.id)}">حددي القرابة</button>`}${g.tier?' · '+esc(g.tier):''}${g.note?' · '+esc(g.note):''}</span></span><button class="st ${st[0]}" data-act="gst" data-id="${esc(g.id)}">${st[1]}</button><button class="ib" data-act="editguest" data-id="${esc(g.id)}" aria-label="تعديل">${ic('edit')}</button></div>${op?k.map(c=>row(c,d+1)).join(''):''}`};
+ const row=(g,d=0,gk)=>{const st=ST.find(s=>s[0]===(g.st||'todo'))||ST[0];const mk=GMARK.find(m=>m[0]===g.gm&&m[0]);const k=kidsOf[g.id]||[];const op=S.gopen.has(g.id)||S.greorder&&k.length;const c=GCOL[gk]||GCOL.none;
+  return `<div class="it" data-id="${esc(g.id)}"><div class="g-row" style="padding-inline-start:${d*22}px">${d?`<i class="g-br" style="inset-inline-start:${d*22-14}px"></i>`:''}${S.greorder?`<span class="hdl" aria-label="اسحبي للترتيب">${ic('grip')}</span>`:''}<span class="av" style="background:${c[0]};color:${c[1]}">${esc(String(g.n||'؟').slice(0,1))}</span><span class="nm">${k.length?`<button class="g-tg" data-act="gkids" data-id="${esc(g.id)}" aria-expanded="${!!op}">`:''}<b>${esc(g.n)}${mk?` <span class="gm">${ic('rings')}${esc(mk[1])}</span>`:''}${k.length?` <span class="gk">${k.length===1?'بنت وحدة':k.length===2?'بنتين':k.length+(k.length<11?' بنات':' بنت')} ${ic('chev')}</span>`:''}</b>${k.length?'</button>':''}<span class="muted">${g.rel?esc(g.rel):`<button class="setrel" data-act="editguest" data-id="${esc(g.id)}">حددي القرابة</button>`}${g.note?' · '+esc(g.note):''}</span></span><button class="st ${st[0]}" data-act="gst" data-id="${esc(g.id)}">${st[1]}</button><button class="ib" data-act="editguest" data-id="${esc(g.id)}" aria-label="تعديل">${ic('edit')}</button></div>${op&&k.length?`<div class="sl" data-col="guests" data-p="${esc(g.id)}">${k.map(x=>row(x,d+1,gk)).join('')}</div>`:''}</div>`};
  return pageTop('الحضـور','',{back:1,add:'data-act="addguest"'})+
  `<div class="cnts"><span class="on"><b>${S.guests.length}</b>الكل</span><span><b>${gc('yes')}</b>أكدت</span><span><b>${gc('invited')}</b>مدعوة</span></div>
- <div class="chips"><button data-act="gf" data-v="الكل" aria-pressed="${S.gf==='الكل'}">الكل</button>${groups.map(([k,t,l])=>`<button data-act="gf" data-v="${k}" aria-pressed="${S.gf===k}"><b>${l.reduce((a,g)=>a+cnt(g),0)}</b>${esc(t)}</button>`).join('')}</div>
- ${show.length?show.map(([k,t,l])=>`<div class="sh" style="margin:18px 0 6px"><h2 style="font-size:18px">${esc(t)}</h2><span class="muted">${l.reduce((a,g)=>a+cnt(g),0)}</span></div><section class="wcard" style="margin-top:0">${l.map(g=>row(g)).join('')}</section>`).join(''):`<div class="wcard empty">${ic('ppl')}سجلي أول ضيفة، والحالة تتغير بضغطة</div>`}`}
+ <div class="chips"><button data-act="greorder" aria-pressed="${!!S.greorder}">${ic('grip')} ترتيب</button><button data-act="gf" data-v="الكل" aria-pressed="${S.gf==='الكل'}">الكل</button>${groups.map(([k,t,l])=>`<button data-act="gf" data-v="${k}" aria-pressed="${S.gf===k}"><i class="gdot" style="background:${GCOL[k][1]}"></i><b>${l.reduce((a,g)=>a+cnt(g),0)}</b>${esc(t)}</button>`).join('')}</div>
+ ${S.greorder?`<div class="rbar">${ic('grip')}<span>اسحبي الأسماء من علامة ≡ لترتيبها، والبنات يترتبن تحت أمهاتهن</span><button class="btn" data-act="greorder">تم</button></div>`:''}
+ ${show.length?show.map(([k,t,l])=>`<div class="sh" style="margin:18px 0 6px"><h2 style="font-size:18px"><i class="gdot big" style="background:${GCOL[k][1]}"></i>${esc(t)}</h2><span class="gcount" style="background:${GCOL[k][0]};color:${GCOL[k][1]}">${l.reduce((a,g)=>a+cnt(g),0)}</span></div><section class="wcard gsec sl" data-col="guests" data-p="" style="margin-top:0;border-inline-start:4px solid ${GCOL[k][0]}">${l.map(g=>row(g,0,k)).join('')}</section>`).join(''):`<div class="wcard empty">${ic('ppl')}سجلي أول ضيفة، والحالة تتغير بضغطة</div>`}`}
 function program(){
  const tk=t=>{const m=/^(\d{2}):(\d{2})$/.exec(t||'');if(!m)return 9999;const h=+m[1];return (h<6?h+24:h)*60+ +m[2]};
  const sec=(side,title,n)=>{const ev=S.prog.filter(p=>(p.side||'w')===side).sort((a,b)=>tk(a.tm)-tk(b.tm)||(a.o||0)-(b.o||0));
@@ -638,16 +643,17 @@ function makeSortable(root){
   onStart:()=>{S.dragging=true},
   onEnd:()=>{S.dragging=false;saveOrder(el);if(S.pendingRender){S.pendingRender=false;render()}}})})}
 function saveOrder(el){
- if(!need())return;const ids=[...el.children].filter(c=>c.classList.contains('it')).map(c=>c.dataset.id);let ch=0;
- ids.forEach((id,i)=>{const it=byId(id);const no=(i+1)*10;if(it&&it.o!==no){ch++;upItem(id,{o:no})}});
- if(ch){const p=el.dataset.p;logAct(p?`رتّبت بنود ${nm(byId(p)?.t)}`:'رتّبت الفئات')}}
+ if(!need())return;const col=el.dataset.col||'items';const src=col==='guests'?S.guests:S.items;const ids=[...el.children].filter(c=>c.classList.contains('it')).map(c=>c.dataset.id);
+ const olds=ids.map(id=>(src.find(x=>x.id===id)||{}).o||0).sort((a,b)=>a-b);let ch=0;
+ ids.forEach((id,i)=>{const it=src.find(x=>x.id===id);const dup=new Set(olds).size!==olds.length;const no=col==='guests'?(dup?(olds[0]||0)+i+1:olds[i]):(i+1)*10;if(it&&it.o!==no){ch++;w(col+'/'+id,()=>db.doc(col+'/'+id).update({o:no}))}});
+ if(ch){const p=el.dataset.p;logAct(col==='guests'?'رتّبت قائمة الحضور':p?`رتّبت بنود ${nm(byId(p)?.t)}`:'رتّبت الفئات')}}
 function render(){
  if(S.dragging){S.pendingRender=true;return}
  const v={home,prep,guests,program,mine,progress:progressV,upcoming:upcomingV,updates:updatesV,gallery:galleryV}[S.tab]||home;
  $('#app').innerHTML=v();
  $('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-tab="${k}" ${(S.tab===k||(k==='home'&&['progress','program','updates','guests','gallery'].includes(S.tab)))?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
  tick();
- if(S.reorder&&S.tab==='prep')makeSortable($('#app'));
+ if(S.reorder&&S.tab==='prep'||S.greorder&&S.tab==='guests')makeSortable($('#app'));
  if(S.tab==='updates'&&S.log.length)ls.set('malka-seen',String(Math.max(+ls.get('malka-seen')||0,S.log[0].at)));
  if(!S.role&&S.loaded.roles)onboarding();
  if(sheet&&!document.querySelector('#layer .sheet')?.contains(document.activeElement))sheet()}
@@ -781,9 +787,10 @@ function setRole(r){S.role=r;ls.set('malka-role',r);if(db&&uid)db.doc(`data/user
 /* ---------- events ---------- */
 document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,id=b.dataset.id;
- if(a==='tab'){S.tab=b.dataset.tab;S.reorder=false;closeLayer();render();scrollTo(0,0)}
+ if(a==='tab'){S.tab=b.dataset.tab;S.reorder=false;S.greorder=false;closeLayer();render();scrollTo(0,0)}
  else if(a==='settings')settingsSheet();
  else if(a==='me')meSheet();
+ else if(a==='greorder'){S.greorder=!S.greorder;if(S.greorder&&!window.Sortable)toast('ما قدرنا نحمّل أداة الترتيب، تأكدي من الإنترنت');render()}
  else if(a==='gkids'){S.gopen.has(id)?S.gopen.delete(id):S.gopen.add(id);render()}
  else if(a==='reorder'){S.reorder=!S.reorder;if(S.reorder){S.filter='all';if(!window.Sortable)toast('ما قدرنا نحمّل أداة الترتيب، تأكدي من الإنترنت')}render()}
  else if(a==='addphoto'){const f=document.getElementById('gfile');if(f&&assets)f.click();else toast('إضافة الصور متاحة للمحررات فقط')}
@@ -827,7 +834,7 @@ document.addEventListener('click',async e=>{
   w('items/'+ref.id,()=>ref.set({t:r.t.slice(0,200),p:cat?'':b.dataset.p,o:Date.now(),done:false,pri:1,who:r.who,...(cat?{ic:'heart'}:{})}));logAct(cat?`أضافت فئة ${nm(r.t)}`:`أضافت ${nm(r.t)} في ${nm(byId(b.dataset.p)?.t)}`);if(cat)S.open.add(ref.id)}
  else if(a==='addguest'||a==='editguest'){
   if(!need())return;const g=a==='editguest'?S.guests.find(x=>x.id===id):{};if(!g)return;
-  const r=await ask(a==='addguest'?'ضيفة جديدة':'تعديل',[{k:'n',l:'الاسم',req:true,v:g.n},{k:'rel',l:'القرابة',type:'select',opts:[['','—'],...REL.map(x=>[x,x])],v:g.rel||''},{k:'gm',l:'علامة أهل العريس',type:'select',opts:GMARK,v:g.gm||''},{k:'kids',l:'بناتها',type:'multi',opts:S.guests.filter(x=>x.id!==g.id&&!(()=>{let y=g,n=0;while(y&&y.mom&&n++<30){if(y.mom===x.id)return true;y=S.guests.find(z=>z.id===y.mom)}return false})()).sort((a,b)=>(a.o||0)-(b.o||0)).map(x=>[x.id,x.n+(x.tier?' · '+x.tier:'')]),v:S.guests.filter(x=>g.id&&x.mom===g.id).map(x=>x.id)},{k:'st',l:'الحالة',type:'select',opts:ST,v:g.st||'todo'},{k:'note',l:'ملاحظة',v:g.note,ph:'مثلًا: معها بنتين'}],'حفظ',a==='editguest'?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف</button>':'');
+  const r=await ask(a==='addguest'?'ضيفة جديدة':'تعديل',[{k:'n',l:'الاسم',req:true,v:g.n},{k:'rel',l:'القرابة',type:'select',opts:[['','—'],...REL.map(x=>[x,x])],v:g.rel||''},{k:'gm',l:'علامة أهل العريس',type:'select',opts:GMARK,v:g.gm||''},{k:'kids',l:'بناتها',type:'multi',opts:S.guests.filter(x=>x.id!==g.id&&!(()=>{let y=g,n=0;while(y&&y.mom&&n++<30){if(y.mom===x.id)return true;y=S.guests.find(z=>z.id===y.mom)}return false})()).sort((a,b)=>(a.o||0)-(b.o||0)).map(x=>[x.id,x.n+(S.guests.filter(y=>y.n===x.n).length>1&&x.tier?' · '+x.tier:'')]),v:S.guests.filter(x=>g.id&&x.mom===g.id).map(x=>x.id)},{k:'st',l:'الحالة',type:'select',opts:ST,v:g.st||'todo'},{k:'note',l:'ملاحظة',v:g.note,ph:'مثلًا: معها بنتين'}],'حفظ',a==='editguest'?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف</button>':'');
   if(r==='DEL'){if(await confirmBox(`تحذفين ${g.n}؟`)){w('guests/'+id,()=>db.doc('guests/'+id).delete());logAct(`حذفت ${nm(g.n)} من الحضور`)}return}
   if(!r)return;const data={n:r.n.slice(0,80),rel:r.rel,gm:r.gm,st:r.st,note:r.note.slice(0,200)};
   let gid=id;if(a==='addguest'){const ref=db.collection('guests').doc();gid=ref.id;w('guests/'+ref.id,()=>ref.set({...data,o:Date.now()}));logAct(`أضافت ${nm(data.n)} للحضور`)}else{w('guests/'+id,()=>db.doc('guests/'+id).update(data));logAct(`عدّلت بيانات ${nm(data.n)}`)}
