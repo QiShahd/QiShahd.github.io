@@ -371,6 +371,19 @@ nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{f
 .gdot{display:inline-block;width:8px;height:8px;border-radius:50%;flex:none}.gdot.big{width:10px;height:10px;margin-inline-end:2px}
 .gcount{font-size:12px;font-weight:500;border-radius:99px;padding:1px 10px}
 .gsec .g-row{gap:8px}
+.gtot{margin-top:14px;font-size:15px;color:var(--mute)}.gtot b{font-family:var(--fh);font-weight:900;font-size:26px;color:var(--ink)}.gtot span{color:var(--ink)}
+.gkid{display:inline-block;font-size:11px;font-weight:400;background:#fbe3c8;color:#8a5a26;border-radius:99px;padding:1px 8px;vertical-align:2px}
+.up-row{align-items:center}.arw.sm{width:26px;height:26px;background:var(--bg)}.arw.sm svg.i{width:11px;height:11px}
+.board{background:#2e3a33;color:#f3f1ea;border-radius:24px;padding:14px;box-shadow:inset 0 0 0 6px #3b4a41,0 10px 24px rgba(30,40,35,.16);position:relative}
+.board::after{content:"";position:absolute;inset-inline-start:22px;bottom:6px;width:40px;height:5px;border-radius:3px;background:#f3f1eacc;transform:rotate(-4deg)}
+.b-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#f3f1eaa6;margin-bottom:6px}
+.b-add{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border-radius:99px;background:#f3f1ea;color:#2e3a33;font-size:12.5px;font-weight:500}
+.b-add svg.i{width:12px;height:12px}
+.b-e{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;padding:8px 4px;border-top:1px dashed #f3f1ea33}
+.b-e:first-of-type{border-top:0}.b-e .av{width:30px;height:30px;font-size:12px}
+.b-e b{display:block;font-size:12px;font-weight:500;color:#f3f1eaa6}.b-t{display:block;white-space:pre-wrap;font-size:15px;line-height:1.7}
+.b-empty{margin:8px 0 14px;color:#f3f1eab3;font-size:14px}.b-prev{margin:0 0 10px;font-size:12px;color:#f3f1ea99}
+textarea.inp{min-height:140px;line-height:1.7}
 </style>
 </head>
 <body>
@@ -427,14 +440,14 @@ const safeId=v=>typeof v==='string'&&/^[\w-]{1,200}$/.test(v);
 const nf=new Intl.NumberFormat('ar-SA-u-nu-latn');
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const REL=['ماما','أختي','جدتي','عمة','زوجة عم','بنت عم','بنت عمة','زوجة ولد عمة','خالة','زوجة خال','بنت خالة','بنت خال','بنت بنت خالة','زوجة ولد خالة','صديقة','أهل العريس','أخرى'];
-const GGROUPS=[['mine','عائلتي',['جدتي','ماما','أختي']],['abd','باعبدالله',['عمة','زوجة عم','بنت عم','بنت عمة','زوجة ولد عمة']],['khn','الخنبشي',['خالة','زوجة خال','بنت خالة','بنت خال','بنت بنت خالة','زوجة ولد خالة']],['fr','صديقاتي',['صديقة']],['groom','أهل العريس',['أهل العريس','أخرى']],['none','لسا ما تحددت القرابة',['']]];
+const GGROUPS=[['mine','عائلتي',['جدتي','ماما','أختي']],['abd','باعبدالله',['عمة','زوجة عم','بنت عم','بنت عمة','زوجة ولد عمة']],['khn','الخنبشي',['خالة','زوجة خال','بنت خالة','بنت خال','بنت بنت خالة','زوجة ولد خالة']],['groom','باسودان',['أهل العريس','أخرى']],['fr','صديقاتي',['صديقة']],['none','لسا ما تحددت القرابة',['']]];
 const GCOL={mine:['#f6cfd8','#b45d73'],abd:['#d9e6c3','#5f7448'],khn:['#e3d3f0','#7a5a97'],fr:['#f6e2c6','#9a7445'],groom:['#cfe1ee','#4f7590'],none:['#e9e6ea','#8b8286']};
 const gGroup=g=>(GGROUPS.find(x=>x[2].includes(g.rel||''))||GGROUPS[5])[0];
 const GMARK=[['','بدون'],['mom','أم العريس'],['sis','أخت العريس']];
 const GUEST_SEED=[{"id": "g01", "n": "أمي", "tier": "كبار أ", "note": "", "o": 1}, {"id": "g02", "n": "أماه", "tier": "كبار أ", "note": "", "o": 2}, {"id": "g03", "n": "ماما", "tier": "كبار أ", "note": "", "o": 3}, {"id": "g04", "n": "ع. فايزة", "tier": "كبار أ", "note": "", "o": 4}, {"id": "g05", "n": "ع. هدى", "tier": "كبار أ", "note": "", "o": 5}, {"id": "g06", "n": "ع. هناء", "tier": "كبار أ", "note": "", "o": 6}, {"id": "g07", "n": "ع. زهرة", "tier": "كبار أ", "note": "", "o": 7}, {"id": "g08", "n": "ع. سلوى", "tier": "كبار أ", "note": "", "o": 8}, {"id": "g09", "n": "خ. فاطمة", "tier": "كبار أ", "note": "", "o": 9}, {"id": "g10", "n": "خ. عيشه", "tier": "كبار أ", "note": "", "o": 10}, {"id": "g11", "n": "خ. هدى", "tier": "كبار أ", "note": "", "o": 11}, {"id": "g12", "n": "خ. هناء بادهري", "tier": "كبار أ", "note": "", "o": 12}, {"id": "g13", "n": "إيمان باهبري", "tier": "كبار أ", "note": "", "o": 13}, {"id": "g14", "n": "ندى باهبري", "tier": "كبار أ", "note": "💀", "o": 14}, {"id": "g15", "n": "أسيل", "tier": "كبار ب", "note": "", "o": 15}, {"id": "g16", "n": "عالية", "tier": "كبار ب", "note": "", "o": 16}, {"id": "g17", "n": "منال", "tier": "كبار ب", "note": "", "o": 17}, {"id": "g18", "n": "أسماء", "tier": "كبار ب", "note": "", "o": 18}, {"id": "g19", "n": "ولاء", "tier": "كبار ب", "note": "", "o": 19}, {"id": "g20", "n": "رزان", "tier": "كبار ب", "note": "", "o": 20}, {"id": "g21", "n": "روان", "tier": "كبار ب", "note": "", "o": 21}, {"id": "g22", "n": "وديان", "tier": "كبار ب", "note": "", "o": 22}, {"id": "g23", "n": "أفنان", "tier": "كبار ب", "note": "", "o": 23}, {"id": "g24", "n": "إسراء", "tier": "كبار ب", "note": "", "o": 24}, {"id": "g25", "n": "أمل", "tier": "كبار ب", "note": "", "o": 25}, {"id": "g26", "n": "ريم", "tier": "كبار ب", "note": "", "o": 26}, {"id": "g27", "n": "ابتهال", "tier": "كبار ب", "note": "", "o": 27}, {"id": "g28", "n": "رنيم", "tier": "كبار ب", "note": "", "o": 28}, {"id": "g29", "n": "غدير", "tier": "كبار ب", "note": "💀", "o": 29}, {"id": "g30", "n": "غادة", "tier": "كبار ب", "note": "💀", "o": 30}, {"id": "g31", "n": "بيان", "tier": "كبار ب", "note": "", "o": 31}, {"id": "g32", "n": "خلود", "tier": "كبار ب", "note": "", "o": 32}, {"id": "g33", "n": "أمل", "tier": "كبار ب", "note": "", "o": 33}, {"id": "g34", "n": "تالا", "tier": "صغار أ", "note": "", "o": 34}, {"id": "g35", "n": "رنا", "tier": "صغار أ", "note": "", "o": 35}, {"id": "g36", "n": "دانة", "tier": "صغار أ", "note": "", "o": 36}, {"id": "g37", "n": "يارا", "tier": "صغار أ", "note": "", "o": 37}, {"id": "g38", "n": "البتول", "tier": "صغار أ", "note": "", "o": 38}, {"id": "g39", "n": "ديما", "tier": "صغار أ", "note": "", "o": 39}, {"id": "g40", "n": "روز", "tier": "صغار أ", "note": "", "o": 40}, {"id": "g41", "n": "لمى", "tier": "صغار أ", "note": "", "o": 41}, {"id": "g42", "n": "جنى", "tier": "صغار ب", "note": "", "o": 42}, {"id": "g43", "n": "غيداء", "tier": "صغار ب", "note": "", "o": 43}, {"id": "g44", "n": "سارة", "tier": "صغار ب", "note": "", "o": 44}, {"id": "g45", "n": "جمانة", "tier": "صغار ب", "note": "", "o": 45}, {"id": "g46", "n": "يارا", "tier": "صغار ب", "note": "", "o": 46}, {"id": "g47", "n": "شموخ", "tier": "صغار ب", "note": "", "o": 47}, {"id": "g48", "n": "لينا", "tier": "صغار ب", "note": "", "o": 48}, {"id": "g49", "n": "عالية", "tier": "صغار ب", "note": "", "o": 49}];
 const ST=[['todo','ما انعزمت'],['invited','مدعوة'],['yes','أكدت']];
 const ICONS=['heart','env','pen','dress','arch','note','cam','dallah','gift','mabkhara','cake','rings','cal','star'];
-const S={gopen:new Set(),items:[],guests:[],prog:[],roles:[],appts:[],log:[],gallery:[],gcat:'all',set:{},role:ls.get('malka-role'),tab:'home',open:new Set(),filter:'all',side:'m',gf:'الكل',loaded:{},live:false,canWrite:true};
+const S={gopen:new Set(),items:[],guests:[],prog:[],roles:[],appts:[],log:[],gallery:[],board:[],gcat:'all',set:{},role:ls.get('malka-role'),tab:'home',open:new Set(),filter:'all',side:'m',gf:'الكل',loaded:{},live:false,canWrite:true};
 let db=null,assets=null,uid=null,sheet=null,fresh=false;
 function paint(h){const old=$('#layer .sheet');const st=old&&!fresh?old.scrollTop:0;const keep=old&&!fresh;fresh=false;$('#layer').innerHTML=h;const n=$('#layer .sheet');if(keep&&n){n.style.animation='none';n.scrollTop=st}}
 
@@ -457,7 +470,8 @@ const q={};
 function w(path,fn){q[path]=(q[path]||Promise.resolve()).then(fn).catch(fail);return q[path]}
 const upItem=(id,data)=>w('items/'+id,()=>db.doc('items/'+id).update(data));
 let lastLog={t:'',at:0};
-function logAct(txt){if(!db||!S.role)return;const now=Date.now();if(txt===lastLog.t&&now-lastLog.at<60000)return;lastLog={t:txt,at:now};db.collection('log').add({at:now,by:S.role,txt:String(txt).slice(0,220)}).catch(()=>{})}
+let LG=null;const logGo=g=>(LG=g,true);
+function logAct(txt){const go=LG;LG=null;if(!db||!S.role)return;const now=Date.now();if(txt===lastLog.t&&now-lastLog.at<60000)return;lastLog={t:txt,at:now};db.collection('log').add({at:now,by:S.role,txt:String(txt).slice(0,220),...(go?{go}:{})}).catch(()=>{})}
 const nm=t=>`«${String(t||'').slice(0,60)}»`;
 const need=()=>{if(!db){toast('لحظات، التطبيق يتصل…');return false}return true};
 
@@ -510,8 +524,17 @@ function totals(){let D=0,T=0;kids('').forEach(c=>{const p=prog(c.id);D+=p.d;T+=
 function myOpen(){return S.items.filter(i=>i.who===S.role&&!i.done&&!kids(i.id).length)}
 const secH=(t,tab,lbl='عرض الكل')=>`<div class="sh"><h2>${t}</h2>${tab?`<button class="see" data-act="tab" data-tab="${tab}">${lbl}</button>`:''}</div>`;
 function taskCard(i){const rt=rootOf(i);return `<button class="task" data-act="open" data-id="${esc(i.id)}"><span class="pill ${i.pri===2?'':'pk'}"><i></i>${i.pri===2?'ثانوي':'أولوية عالية'}</span>${arrowBtn()}<b>${esc(i.t)}</b><span class="muted">${esc(rt&&rt!==i?rt.t:'')}${i.date&&DRE.test(i.date)?` · ${esc(fmtShort(pd(i.date)))}`:''}</span></button>`}
+const dKey=t=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+function bEntry(e){return `<button class="b-e" data-act="editboard" data-id="${esc(e.id)}">${avHtml(e.by)}<span><b>${esc(roleName(e.by)||'')}</b><span class="b-t">${esc(e.txt)}</span></span></button>`}
+function boardCard(){const td=dKey(today());const list=S.board.filter(e=>e.d===td).sort((a,b)=>(a.at||0)-(b.at||0));
+ const prev=S.board.filter(e=>e.d<td).sort((a,b)=>(b.at||0)-(a.at||0))[0];
+ return secH('السبـورة','board','الأيام السابقة')+`<section class="board"><div class="b-h"><span>${esc(fmtLong(today()))}</span><button class="b-add" data-act="addboard">${ic('plus')} اكتبي</button></div>
+ ${list.length?list.map(bEntry).join(''):`<p class="b-empty">وش صار اليوم؟ اكتبوا هنا أي تحديث، كل يوم بيومه</p>`}
+ ${prev&&!list.length?`<p class="b-prev">آخر تحديث (${esc(fmtShort(pd(prev.d)))}): ${esc(prev.txt.slice(0,90))}${prev.txt.length>90?'…':''}</p>`:''}</section>`}
+function boardV(){const days=[...new Set(S.board.map(e=>e.d))].filter(d=>DRE.test(d)).sort().reverse();
+ return pageTop('السبـورة','تحديثاتنا اليومية، كل يوم بيومه',{back:1,add:'data-act="addboard"'})+(days.length?days.map(d=>`<p class="grp-h" style="margin-top:18px">${esc(fmtLong(pd(d)))}</p><section class="board">${S.board.filter(e=>e.d===d).sort((a,b)=>(a.at||0)-(b.at||0)).map(bEntry).join('')}</section>`).join(''):`<section class="board"><p class="b-empty">ما فيه شي مكتوب للحين</p></section>`)}
 function recentUpd(){const seen=+ls.get('malka-seen')||0;const l=S.log.slice(0,3);
- return secH('آخر التحديثـات','updates')+`<section class="wcard">${l.length?l.map(x=>`<button class="up-row ${x.at>seen&&x.by!==S.role?'new':''}" data-act="tab" data-tab="updates">${avHtml(x.by)}<p><b>${esc(roleName(x.by)||'أحد')}</b> ${esc(x.txt)}</p></button>`).join(''):'<p class="muted" style="margin:0">أي إضافة أو تعديل أو حذف من أي وحدة فيكم بيطلع هنا</p>'}</section>`}
+ return secH('آخر التحديثـات','updates')+`<section class="wcard">${l.length?l.map(x=>`<button class="up-row ${x.at>seen&&x.by!==S.role?'new':''}" ${x.go?`data-act="golog" data-id="${esc(x.id)}"`:'data-act="tab" data-tab="updates"'}>${avHtml(x.by)}<p><b>${esc(roleName(x.by)||'أحد')}</b> ${esc(x.txt)}</p></button>`).join(''):'<p class="muted" style="margin:0">أي إضافة أو تعديل أو حذف من أي وحدة فيكم بيطلع هنا</p>'}</section>`}
 function home(){
  const {D,T}=totals(),up=upcoming(),mo=myOpen().sort((a,b)=>(a.pri||1)-(b.pri||1));
  const myAll=S.items.filter(i=>i.who===S.role&&!kids(i.id).length);
@@ -520,9 +543,7 @@ function home(){
  return hero()+
  `<button class="dark" data-act="tab" data-tab="progress"><span class="dk-h">وين وصلنـا؟ ${arrowBtn()}</span><span class="dk-b">${ringSvg(T?D/T:0,88,1)}<span class="dk-s">
   <span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></button>`+
- secH('مهامـك','mine')+
- `<div class="cnts"><span class="on"><b>${mo.length}</b>باقية</span><span><b>${myAll.length-mo.length}</b>خلصت</span><span><b>${myAll.length}</b>الكل</span></div>`+
- (mo.length?mo.slice(0,2).map(taskCard).join(''):`<div class="wcard emptyc"><p>ما عليك مهام للحين. اختاري من التجهيزات أو أضيفي مهمة لك.</p><button class="btn" data-act="addmine">${ic('plus')} مهمة لي</button></div>`)+
+ boardCard()+
  secH('مواعيـدنا الجاية','upcoming')+(up.length?up.slice(0,2).map(e=>tcard(e)).join(''):`<div class="wcard emptyc"><p>ما فيه مواعيد جاية.</p><button class="btn" data-act="addappt">${ic('plus')} موعد</button></div>`)+
  galleryStrip()+
  secH('التقويـم')+calendar()+
@@ -545,7 +566,7 @@ function updatesV(){
  let last='',html='';
  S.log.forEach(l=>{const g=lbl(l.at);if(g!==last){html+=`<p class="grp-h">${esc(g)}</p>`;last=g}
   const tm=new Intl.DateTimeFormat('ar-SA-u-nu-latn',{hour:'numeric',minute:'2-digit'}).format(new Date(l.at));
-  html+=`<div class="up-row ${l.at>seen&&l.by!==S.role?'new':''}">${avHtml(l.by)}<p><b>${esc(roleName(l.by)||'أحد')}</b> ${esc(l.txt)}<span class="muted">${esc(tm)}</span></p></div>`});
+  html+=`<${l.go?`button data-act="golog" data-id="${esc(l.id)}"`:'div'} class="up-row ${l.at>seen&&l.by!==S.role?'new':''}">${avHtml(l.by)}<p><b>${esc(roleName(l.by)||'أحد')}</b> ${esc(l.txt)}<span class="muted">${esc(tm)}</span></p>${l.go?`<span class="arw sm">${ic('chev')}</span>`:''}</${l.go?'button':'div'}>`});
  return pageTop('التحديثـات','كل إضافة أو تعديل أو حذف من أي وحدة فيكم',{back:1})+`<section class="wcard" style="margin-top:16px">${html||`<div class="empty">${ic('bell')}ما فيه تحديثات للحين</div>`}</section>`}
 function visible(it){
  const f=S.filter;const k=kids(it.id);
@@ -589,12 +610,12 @@ function openPhoto(p){
  l.querySelector('img').src=BLOB+p.img;l.querySelector('figcaption b').textContent=p.t?(p.src==='i'?'من «'+p.t+'»':p.t):'';
  l.onclick=e=>{if(e.target===l||e.target.closest('[data-c]'))l.remove()};
  const o=l.querySelector('[data-o]');if(o)o.onclick=()=>{l.remove();openItem(p.id)};
- const d=l.querySelector('[data-d]');if(d)d.onclick=async()=>{l.remove();if(await confirmBox('تحذفين الصورة؟')&&need()){w('gallery/'+p.id,()=>db.doc('gallery/'+p.id).delete());logAct('حذفت صورة ملهمة')}};
+ const d=l.querySelector('[data-d]');if(d)d.onclick=async()=>{l.remove();if(await confirmBox('تحذفين الصورة؟')&&need()){w('gallery/'+p.id,()=>db.doc('gallery/'+p.id).delete());logGo({tab:'gallery'})&&logAct('حذفت صورة ملهمة')}};
  document.body.append(l)}
 document.addEventListener('change',async e=>{if(e.target.id!=='gfile')return;const files=[...e.target.files];e.target.value='';if(!files.length||!need()||!assets)return;
  const cats=kids('');const r=await ask(files.length>1?`مشاركة ${files.length} صور`:'مشاركة صورة',[{k:'cap',l:'وصف (اختياري)',ph:'مثلًا: كوشة أعجبتني'},{k:'cat',l:'تخص أي فئة؟',type:'select',opts:[['','عامة'],...cats.map(c=>[c.id,c.t])],v:''}],'رفع');if(!r||r==='DEL')return;
  toast('جاري الرفع…');let n=0;for(const f of files){try{const up=await assets.upload(f);if(safeId(up.id)){await db.collection('gallery').add({img:up.id,by:S.role||'',at:Date.now(),cap:r.cap.slice(0,140),cat:r.cat});n++}}catch(err){fail(err)}}
- if(n){toast('انرفعت');logAct(`شاركت ${n} ${n>1?'صور ملهمة':'صورة ملهمة'}${r.cat?` في ${nm(byId(r.cat)?.t)}`:''}`)}});
+ if(n){toast('انرفعت');logGo({tab:'gallery'})&&logAct(`شاركت ${n} ${n>1?'صور ملهمة':'صورة ملهمة'}${r.cat?` في ${nm(byId(r.cat)?.t)}`:''}`)}});
 function prep(){
  const all=S.items.filter(i=>!kids(i.id).length&&i.p);const cnt={all:all.length,mine:all.filter(i=>i.who===S.role).length,open:all.filter(i=>!i.done).length,main:all.filter(i=>(i.pri||1)!==2).length};
  const F=[['all','الكل'],['mine','مهامي'],['open','الباقي'],['main','الأساسي']];
@@ -625,9 +646,10 @@ function guests(){
  const groups=GGROUPS.map(([k,t])=>[k,t,S.guests.filter(g=>!isKid(g)&&gGroup(g)===k).sort((a,b)=>(a.o||0)-(b.o||0))]).filter(x=>x[2].length);
  const show=S.gf==='الكل'?groups:groups.filter(x=>x[0]===S.gf);
  const row=(g,d=0,gk)=>{const st=ST.find(s=>s[0]===(g.st||'todo'))||ST[0];const mk=GMARK.find(m=>m[0]===g.gm&&m[0]);const k=kidsOf[g.id]||[];const op=S.gopen.has(g.id)||S.greorder&&k.length;const c=GCOL[gk]||GCOL.none;
-  return `<div class="it" data-id="${esc(g.id)}"><div class="g-row" style="padding-inline-start:${d*22}px">${d?`<i class="g-br" style="inset-inline-start:${d*22-14}px"></i>`:''}${S.greorder?`<span class="hdl" aria-label="اسحبي للترتيب">${ic('grip')}</span>`:''}<span class="av" style="background:${c[0]};color:${c[1]}">${esc(String(g.n||'؟').slice(0,1))}</span><span class="nm">${k.length?`<button class="g-tg" data-act="gkids" data-id="${esc(g.id)}" aria-expanded="${!!op}">`:''}<b>${esc(g.n)}${mk?` <span class="gm">${ic('rings')}${esc(mk[1])}</span>`:''}${k.length?` <span class="gk">${k.length===1?'بنت وحدة':k.length===2?'بنتين':k.length+(k.length<11?' بنات':' بنت')} ${ic('chev')}</span>`:''}</b>${k.length?'</button>':''}<span class="muted">${g.rel?esc(g.rel):`<button class="setrel" data-act="editguest" data-id="${esc(g.id)}">حددي القرابة</button>`}${g.note?' · '+esc(g.note):''}</span></span><button class="st ${st[0]}" data-act="gst" data-id="${esc(g.id)}">${st[1]}</button><button class="ib" data-act="editguest" data-id="${esc(g.id)}" aria-label="تعديل">${ic('edit')}</button></div>${op&&k.length?`<div class="sl" data-col="guests" data-p="${esc(g.id)}">${k.map(x=>row(x,d+1,gk)).join('')}</div>`:''}</div>`};
+  return `<div class="it" data-id="${esc(g.id)}"><div class="g-row" style="padding-inline-start:${d*22}px">${d?`<i class="g-br" style="inset-inline-start:${d*22-14}px"></i>`:''}${S.greorder?`<span class="hdl" aria-label="اسحبي للترتيب">${ic('grip')}</span>`:''}<span class="av" style="background:${c[0]};color:${c[1]}">${esc(String(g.n||'؟').slice(0,1))}</span><span class="nm">${k.length?`<button class="g-tg" data-act="gkids" data-id="${esc(g.id)}" aria-expanded="${!!op}">`:''}<b>${esc(g.n)}${mk?` <span class="gm">${ic('rings')}${esc(mk[1])}</span>`:''}${g.kid?' <span class="gkid">طفل</span>':''}${k.length?` <span class="gk">${k.length===1?'بنت وحدة':k.length===2?'بنتين':k.length+(k.length<11?' بنات':' بنت')} ${ic('chev')}</span>`:''}</b>${k.length?'</button>':''}<span class="muted">${g.rel?esc(g.rel):`<button class="setrel" data-act="editguest" data-id="${esc(g.id)}">حددي القرابة</button>`}${g.note?' · '+esc(g.note):''}</span></span><button class="st ${st[0]}" data-act="gst" data-id="${esc(g.id)}">${st[1]}</button><button class="ib" data-act="editguest" data-id="${esc(g.id)}" aria-label="تعديل">${ic('edit')}</button></div>${op&&k.length?`<div class="sl" data-col="guests" data-p="${esc(g.id)}">${k.map(x=>row(x,d+1,gk)).join('')}</div>`:''}</div>`};
  return pageTop('الحضـور','',{back:1,add:'data-act="addguest"'})+
- `<div class="cnts"><span class="on"><b>${S.guests.length}</b>الكل</span><span><b>${gc('yes')}</b>أكدت</span><span><b>${gc('invited')}</b>مدعوة</span></div>
+ `<div class="gtot"><b>${S.guests.length}</b> شخص${S.guests.some(g=>g.kid)?`، <span>مع ${(n=>n===1?'طفل واحد':n===2?'طفلين':n+(n<=10?' أطفال':' طفل'))(S.guests.filter(g=>g.kid).length)}</span>`:''}</div>
+ <div class="cnts"><span class="on"><b>${S.guests.length}</b>الكل</span><span><b>${gc('yes')}</b>أكدت</span><span><b>${gc('invited')}</b>مدعوة</span><span><b>${S.guests.filter(g=>g.kid).length}</b>أطفال</span></div>
  <div class="chips"><button data-act="greorder" aria-pressed="${!!S.greorder}">${ic('grip')} ترتيب</button><button data-act="gf" data-v="الكل" aria-pressed="${S.gf==='الكل'}">الكل</button>${groups.map(([k,t,l])=>`<button data-act="gf" data-v="${k}" aria-pressed="${S.gf===k}"><i class="gdot" style="background:${GCOL[k][1]}"></i><b>${l.reduce((a,g)=>a+cnt(g),0)}</b>${esc(t)}</button>`).join('')}</div>
  ${S.greorder?`<div class="rbar">${ic('grip')}<span>اسحبي الأسماء من علامة ≡ لترتيبها، والبنات يترتبن تحت أمهاتهن</span><button class="btn" data-act="greorder">تم</button></div>`:''}
  ${show.length?show.map(([k,t,l])=>`<div class="sh" style="margin:18px 0 6px"><h2 style="font-size:18px"><i class="gdot big" style="background:${GCOL[k][1]}"></i>${esc(t)}</h2><span class="gcount" style="background:${GCOL[k][0]};color:${GCOL[k][1]}">${l.reduce((a,g)=>a+cnt(g),0)}</span></div><section class="wcard gsec sl" data-col="guests" data-p="" style="margin-top:0;border-inline-start:4px solid ${GCOL[k][0]}">${l.map(g=>row(g,0,k)).join('')}</section>`).join(''):`<div class="wcard empty">${ic('ppl')}سجلي أول ضيفة، والحالة تتغير بضغطة</div>`}`}
@@ -646,12 +668,12 @@ function saveOrder(el){
  if(!need())return;const col=el.dataset.col||'items';const src=col==='guests'?S.guests:S.items;const ids=[...el.children].filter(c=>c.classList.contains('it')).map(c=>c.dataset.id);
  const olds=ids.map(id=>(src.find(x=>x.id===id)||{}).o||0).sort((a,b)=>a-b);let ch=0;
  ids.forEach((id,i)=>{const it=src.find(x=>x.id===id);const dup=new Set(olds).size!==olds.length;const no=col==='guests'?(dup?(olds[0]||0)+i+1:olds[i]):(i+1)*10;if(it&&it.o!==no){ch++;w(col+'/'+id,()=>db.doc(col+'/'+id).update({o:no}))}});
- if(ch){const p=el.dataset.p;logAct(col==='guests'?'رتّبت قائمة الحضور':p?`رتّبت بنود ${nm(byId(p)?.t)}`:'رتّبت الفئات')}}
+ if(ch){const p=el.dataset.p;logGo((col==='guests'?{tab:'guests'}:{tab:'prep'}))&&logAct(col==='guests'?'رتّبت قائمة الحضور':p?`رتّبت بنود ${nm(byId(p)?.t)}`:'رتّبت الفئات')}}
 function render(){
  if(S.dragging){S.pendingRender=true;return}
- const v={home,prep,guests,program,mine,progress:progressV,upcoming:upcomingV,updates:updatesV,gallery:galleryV}[S.tab]||home;
+ const v={home,prep,guests,program,mine,progress:progressV,upcoming:upcomingV,updates:updatesV,gallery:galleryV,board:boardV}[S.tab]||home;
  $('#app').innerHTML=v();
- $('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-tab="${k}" ${(S.tab===k||(k==='home'&&['progress','program','updates','guests','gallery'].includes(S.tab)))?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
+ $('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-tab="${k}" ${(S.tab===k||(k==='home'&&['progress','program','updates','guests','gallery','board'].includes(S.tab)))?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
  tick();
  if(S.reorder&&S.tab==='prep'||S.greorder&&S.tab==='guests')makeSortable($('#app'));
  if(S.tab==='updates'&&S.log.length)ls.set('malka-seen',String(Math.max(+ls.get('malka-seen')||0,S.log[0].at)));
@@ -668,11 +690,12 @@ function closeLayer(){$('#layer').innerHTML='';sheet=null}
 function ask(title,fields,ok='حفظ',extra=''){
  sheet=null;
  const fld=f=>f.type==='multi'?`<div class="fld"><span>${esc(f.l)}</span><div class="pick">${f.opts.map(o=>`<label>${o[2]||''}<input type="checkbox" name="${f.k}" value="${esc(o[0])}" ${(f.v||[]).includes(o[0])?'checked':''}><span>${esc(o[1])}</span></label>`).join('')}</div></div>`
+  :f.type==='textarea'?`<label class="fld">${f.l?`<span>${esc(f.l)}</span>`:''}<textarea class="inp" name="${f.k}" rows="6" ${f.req?'required':''} placeholder="${esc(f.ph||'')}">${esc(f.v||'')}</textarea></label>`
   :`<label class="fld"><span>${esc(f.l)}</span>${f.type==='select'?`<select class="inp" name="${f.k}">${f.opts.map(o=>`<option value="${esc(o[0])}" ${String(o[0])===String(f.v??'')?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`:`<input class="inp" name="${f.k}" type="${f.type||'text'}" value="${esc(f.v||'')}" ${f.req?'required':''} ${f.ph?`placeholder="${esc(f.ph)}"`:''}>`}</label>`;
  return new Promise(res=>{
   $('#layer').innerHTML=`<div class="scrim" data-scrim><form class="mod" id="mf"><h3>${esc(title)}</h3>${fields.map(fld).join('')}
   <div class="acts"><button class="btn" type="submit">${esc(ok)}</button><button class="btn soft" type="button" data-cancel>إلغاء</button></div>${extra}</form></div>`;
-  const f=$('#mf');
+  const f=$('#mf');const ta=f.querySelector('textarea');if(ta)setTimeout(()=>ta.focus(),80);
   f.onsubmit=e=>{e.preventDefault();const o={};fields.forEach(x=>o[x.k]=x.type==='multi'?[...f.querySelectorAll(`input[name="${x.k}"]:checked`)].map(i=>i.value):f.elements[x.k].value.trim());closeLayer();res(o)};
   f.querySelector('[data-cancel]').onclick=()=>{closeLayer();res(null)};
   const del=f.querySelector('[data-del]');if(del)del.onclick=()=>{closeLayer();res('DEL')};
@@ -709,23 +732,23 @@ function openItem(id){
   </div></div>`);
   const L=$('#layer');const val=s=>L.querySelector(s);makeSortable(L);
   const msg=(key,v)=>({t:`غيّرت اسم ${nm(it.t)} إلى ${nm(v)}`,done:`${v?'خلّصت':'رجّعت'} ${nm(it.t)}${v?'':' لغير منجز'}`,who:v===S.role?`حطت نفسها مسؤولة عن ${nm(it.t)}`:v?`حطت ${roleName(v)} مسؤولة عن ${nm(it.t)}`:`شالت المسؤولة عن ${nm(it.t)}`,pri:`خلّت ${nm(it.t)} ${v===2?'ثانوي':'أساسي'}`,date:v?`حطت موعد ${nm(it.t)} يوم ${fmtShort(pd(v))}`:`شالت موعد ${nm(it.t)}`,note:`عدّلت ملاحظات ${nm(it.t)}`,cost:`سجلت تكلفة ${nm(it.t)}`}[key]);
-  const bind=(sel,key,fn=v=>v)=>{const e=val(sel);if(e)e.onchange=()=>{const v=fn(e.type==='checkbox'?e.checked:e.value.trim());if(JSON.stringify(v)!==JSON.stringify(it[key]??'')){upItem(id,{[key]:v});const m=msg(key,v);if(m)logAct(m)}}};
+  const bind=(sel,key,fn=v=>v)=>{const e=val(sel);if(e)e.onchange=()=>{const v=fn(e.type==='checkbox'?e.checked:e.value.trim());if(JSON.stringify(v)!==JSON.stringify(it[key]??'')){upItem(id,{[key]:v});const m=msg(key,v);if(m)logGo({k:'item',id:id})&&logAct(m)}}};
   bind('#f-t','t');bind('#f-done','done');bind('#f-who','who');bind('#f-pri','pri',Number);bind('#f-ic','ic');bind('#f-date','date');bind('#f-note','note');bind('#f-cost','cost',v=>{const n2=Number(String(v).replace(/[^\d.]/g,''));return n2||0});
   L.querySelector('.scrim').onclick=e=>{if(e.target.hasAttribute('data-scrim'))closeLayer()};
   L.querySelector('[data-close]').onclick=closeLayer;
-  const me=L.querySelector('[data-me]');if(me)me.onclick=()=>{upItem(id,{who:S.role});logAct(`حطت نفسها مسؤولة عن ${nm(it.t)}`)};
+  const me=L.querySelector('[data-me]');if(me)me.onclick=()=>{upItem(id,{who:S.role});logGo({k:'item',id:id})&&logAct(`حطت نفسها مسؤولة عن ${nm(it.t)}`)};
   L.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>openItem(b.dataset.go));
-  L.querySelectorAll('[data-rmimg]').forEach(b=>b.onclick=()=>{const a=imgs.slice();a.splice(+b.dataset.rmimg,1);upItem(id,{imgs:a});logAct(`شالت صورة من ${nm(it.t)}`)});
-  L.querySelectorAll('[data-okl]').forEach(b=>b.onchange=()=>{const a=links.map(x=>({...x}));a[+b.dataset.okl].ok=b.checked;upItem(id,{links:a});if(b.checked)logAct(`تواصلت مع ${a[+b.dataset.okl].u} في ${nm(it.t)}`)});
-  L.querySelectorAll('[data-rml]').forEach(b=>b.onclick=()=>{const a=links.slice();a.splice(+b.dataset.rml,1);upItem(id,{links:a});logAct(`شالت حساب من ${nm(it.t)}`)});
-  const al=()=>{const v=val('#f-link').value.trim();if(!v)return;upItem(id,{links:[...links,{u:v.slice(0,300),ok:false}]});logAct(`أضافت حساب ${v.slice(0,60)} في ${nm(it.t)}`)};
+  L.querySelectorAll('[data-rmimg]').forEach(b=>b.onclick=()=>{const a=imgs.slice();a.splice(+b.dataset.rmimg,1);upItem(id,{imgs:a});logGo({k:'item',id:id})&&logAct(`شالت صورة من ${nm(it.t)}`)});
+  L.querySelectorAll('[data-okl]').forEach(b=>b.onchange=()=>{const a=links.map(x=>({...x}));a[+b.dataset.okl].ok=b.checked;upItem(id,{links:a});if(b.checked)logGo({k:'item',id:id})&&logAct(`تواصلت مع ${a[+b.dataset.okl].u} في ${nm(it.t)}`)});
+  L.querySelectorAll('[data-rml]').forEach(b=>b.onclick=()=>{const a=links.slice();a.splice(+b.dataset.rml,1);upItem(id,{links:a});logGo({k:'item',id:id})&&logAct(`شالت حساب من ${nm(it.t)}`)});
+  const al=()=>{const v=val('#f-link').value.trim();if(!v)return;upItem(id,{links:[...links,{u:v.slice(0,300),ok:false}]});logGo({k:'item',id:id})&&logAct(`أضافت حساب ${v.slice(0,60)} في ${nm(it.t)}`)};
   L.querySelector('[data-addlink]').onclick=al;val('#f-link').onkeydown=e=>{if(e.key==='Enter')al()};
-  const as=()=>{const v=val('#f-sub').value.trim();if(!v||!need())return;const ref=db.collection('items').doc();w('items/'+ref.id,()=>ref.set({t:v.slice(0,200),p:id,o:Date.now(),done:false,pri:1,who:''}));logAct(`أضافت ${nm(v)} تحت ${nm(it.t)}`)};
+  const as=()=>{const v=val('#f-sub').value.trim();if(!v||!need())return;const ref=db.collection('items').doc();w('items/'+ref.id,()=>ref.set({t:v.slice(0,200),p:id,o:Date.now(),done:false,pri:1,who:''}));logGo({k:'item',id:id})&&logAct(`أضافت ${nm(v)} تحت ${nm(it.t)}`)};
   L.querySelector('[data-addsub]').onclick=as;val('#f-sub').onkeydown=e=>{if(e.key==='Enter')as()};
-  const fi=val('#f-img');if(fi)fi.onchange=async()=>{const files=[...fi.files];if(!files.length)return;toast('جاري رفع الصور…');const ids=[];for(const f of files){try{const r=await assets.upload(f);if(safeId(r.id))ids.push(r.id)}catch(e){fail(e)}}if(ids.length){const cur=(byId(id)?.imgs||[]);upItem(id,{imgs:[...cur,...ids]});logAct(`أضافت ${ids.length} صور إلهامية في ${nm(it.t)}`)}};
+  const fi=val('#f-img');if(fi)fi.onchange=async()=>{const files=[...fi.files];if(!files.length)return;toast('جاري رفع الصور…');const ids=[];for(const f of files){try{const r=await assets.upload(f);if(safeId(r.id))ids.push(r.id)}catch(e){fail(e)}}if(ids.length){const cur=(byId(id)?.imgs||[]);upItem(id,{imgs:[...cur,...ids]});logGo({k:'item',id:id})&&logAct(`أضافت ${ids.length} صور إلهامية في ${nm(it.t)}`)}};
   L.querySelector('[data-delitem]').onclick=async()=>{const all=[];(function c(x){all.push(x);kids(x).forEach(y=>c(y.id))})(id);
    if(!(await confirmBox(`تحذفين «${it.t}»${all.length>1?` ومعه ${all.length-1} بند فرعي`:''}؟`)))return openItem(id);
-   logAct(`حذفت ${nm(it.t)}`);for(const d of all.reverse())await w('items/'+d,()=>db.doc('items/'+d).delete());toast('انحذف')}};
+   logGo({tab:'prep'})&&logAct(`حذفت ${nm(it.t)}`);for(const d of all.reverse())await w('items/'+d,()=>db.doc('items/'+d).delete());toast('انحذف')}};
  fresh=true;sheet()}
 
 function settingsSheet(){
@@ -744,7 +767,7 @@ function settingsSheet(){
   </div></div>`);
   const L=$('#layer');L.querySelector('.scrim').onclick=e=>{if(e.target.hasAttribute('data-scrim'))closeLayer()};L.querySelector('[data-close]').onclick=closeLayer;
   const ss=d=>{if(need())w('settings/main',()=>db.doc('settings/main').set({...S.set,...d}))};
-  L.querySelector('#s-date').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){ss({date:e.target.value});logAct(`غيّرت تاريخ الملكة إلى ${fmtShort(pd(e.target.value))}`)}};
+  L.querySelector('#s-date').onchange=e=>{if(/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)){ss({date:e.target.value});logGo({tab:'home'})&&logAct(`غيّرت تاريخ الملكة إلى ${fmtShort(pd(e.target.value))}`)}};
   L.querySelectorAll('[data-rn]').forEach(i=>i.onchange=()=>{if(need())w('roles/'+i.dataset.rn,()=>db.doc('roles/'+i.dataset.rn).update({name:i.value.trim().slice(0,40)}))});
   const lo=L.querySelector('[data-out]');if(lo)lo.onclick=async()=>{closeLayer();await sb.auth.signOut();location.reload()}};
  fresh=true;sheet()}
@@ -790,6 +813,16 @@ document.addEventListener('click',async e=>{
  if(a==='tab'){S.tab=b.dataset.tab;S.reorder=false;S.greorder=false;closeLayer();render();scrollTo(0,0)}
  else if(a==='settings')settingsSheet();
  else if(a==='me')meSheet();
+ else if(a==='golog'){const l=S.log.find(x=>x.id===id),go=l&&l.go;if(!go)return;const tabs=['home','prep','upcoming','mine','guests','program','gallery','progress','updates','board'];
+  if(go.k==='item'){if(byId(go.id)){S.tab='prep';const rt=rootOf(byId(go.id));if(rt)S.open.add(rt.id);render();openItem(go.id)}else{toast('البند هذا انحذف');S.tab='prep';render()}}
+  else if(tabs.includes(go.tab)){S.tab=go.tab;render();scrollTo(0,0)}}
+ else if(a==='addboard'||a==='editboard'){
+  if(!need())return;const e=a==='editboard'?S.board.find(x=>x.id===id):null;
+  const r=await ask(e?'تعديل':'وش صار اليوم؟',[{k:'txt',l:e?'':fmtLong(today()),type:'textarea',v:e?e.txt:'',req:true,ph:'اكتبي تحديث اليوم…'}],'حفظ',e?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف</button>':'');
+  if(r==='DEL'){if(await confirmBox('تحذفين هذا التحديث؟')){w('board/'+id,()=>db.doc('board/'+id).delete())}return}
+  if(!r||!r.txt)return;
+  if(e)w('board/'+id,()=>db.doc('board/'+id).update({txt:r.txt.slice(0,2000)}));
+  else{const t=today();const d=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;const ref=db.collection('board').doc();w('board/'+ref.id,()=>ref.set({d,txt:r.txt.slice(0,2000),by:S.role||'',at:Date.now()}));logGo({tab:'board'})&&logAct('كتبت في السبورة')}}
  else if(a==='greorder'){S.greorder=!S.greorder;if(S.greorder&&!window.Sortable)toast('ما قدرنا نحمّل أداة الترتيب، تأكدي من الإنترنت');render()}
  else if(a==='gkids'){S.gopen.has(id)?S.gopen.delete(id):S.gopen.add(id);render()}
  else if(a==='reorder'){S.reorder=!S.reorder;if(S.reorder){S.filter='all';if(!window.Sortable)toast('ما قدرنا نحمّل أداة الترتيب، تأكدي من الإنترنت')}render()}
@@ -806,15 +839,15 @@ document.addEventListener('click',async e=>{
  else if(a==='additemq'){
   if(!need())return;const cats=kids('');if(!cats.length)return;
   const r=await ask('بند جديد',[{k:'t',l:'البند',req:true},{k:'p',l:'الفئة',type:'select',opts:cats.map(c=>[c.id,c.t]),v:cats[0].id},{k:'who',l:'المسؤولة',type:'select',opts:roleOpts(),v:''}]);
-  if(!r||r==='DEL')return;const ref=db.collection('items').doc();w('items/'+ref.id,()=>ref.set({t:r.t.slice(0,200),p:r.p,o:Date.now(),done:false,pri:1,who:r.who}));logAct(`أضافت ${nm(r.t)} في ${nm(byId(r.p)?.t)}`)}
+  if(!r||r==='DEL')return;const ref=db.collection('items').doc();w('items/'+ref.id,()=>ref.set({t:r.t.slice(0,200),p:r.p,o:Date.now(),done:false,pri:1,who:r.who}));logGo({k:'item',id:ref.id})&&logAct(`أضافت ${nm(r.t)} في ${nm(byId(r.p)?.t)}`)}
  else if(a==='day')daySheet(b.dataset.d);
  else if(a==='addappt'||a==='editappt'){
   if(!need())return;const ap=a==='editappt'?S.appts.find(x=>x.id===id):{date:b.dataset.d||'',att:[]};if(!ap)return;
   const r=await ask(a==='addappt'?'موعد جديد':'تعديل الموعد',[{k:'t',l:'الموعد',req:true,v:ap.t,ph:'مثلًا: بروفة الفستان'},{k:'date',l:'التاريخ',type:'date',req:true,v:ap.date},{k:'tm',l:'الوقت (اختياري)',type:'time',v:ap.tm},{k:'att',l:'مين بتحضر؟',type:'multi',opts:S.roles.map(r=>[r.id,r.name||r.label,avHtml(r.id)]),v:ap.att||[]},{k:'note',l:'المكان أو ملاحظة',v:ap.note}],'حفظ',a==='editappt'?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف الموعد</button>':'');
-  if(r==='DEL'){if(await confirmBox(`تحذفين موعد «${ap.t}»؟`)){w('appts/'+id,()=>db.doc('appts/'+id).delete());logAct(`حذفت موعد ${nm(ap.t)}`)}return}
+  if(r==='DEL'){if(await confirmBox(`تحذفين موعد «${ap.t}»؟`)){w('appts/'+id,()=>db.doc('appts/'+id).delete());logGo({tab:'upcoming'})&&logAct(`حذفت موعد ${nm(ap.t)}`)}return}
   if(!r||!DRE.test(r.date))return;const data={t:r.t.slice(0,120),date:r.date,tm:/^\d{2}:\d{2}$/.test(r.tm)?r.tm:'',att:r.att.filter(x=>roleOf(x)),note:r.note.slice(0,240)};
-  if(a==='addappt'){const ref=db.collection('appts').doc();w('appts/'+ref.id,()=>ref.set({...data,o:Date.now(),by:S.role}));logAct(`أضافت موعد ${nm(data.t)} يوم ${fmtShort(pd(data.date))}`)}
-  else{w('appts/'+id,()=>db.doc('appts/'+id).update(data));logAct(`عدّلت موعد ${nm(data.t)}`)}}
+  if(a==='addappt'){const ref=db.collection('appts').doc();w('appts/'+ref.id,()=>ref.set({...data,o:Date.now(),by:S.role}));logGo({tab:'upcoming'})&&logAct(`أضافت موعد ${nm(data.t)} يوم ${fmtShort(pd(data.date))}`)}
+  else{w('appts/'+id,()=>db.doc('appts/'+id).update(data));logGo({tab:'upcoming'})&&logAct(`عدّلت موعد ${nm(data.t)}`)}}
  else if(a==='fold'){S.open.has(id)?S.open.delete(id):S.open.add(id);render()}
  else if(a==='filter'){S.filter=b.dataset.f;render()}
  else if(a==='gf'){S.gf=b.dataset.v;render()}
@@ -823,29 +856,29 @@ document.addEventListener('click',async e=>{
   if(!need())return;if(!S.role)return;const r=await ask('مهمة جديدة لك',[{k:'t',l:'المهمة',req:true,ph:'مثلًا: فستاني، الكعب، الميك اب'}]);if(!r||r==='DEL')return;
   let cat=S.items.find(i=>!i.p&&i.mine===S.role),cid=cat?cat.id:null;
   if(!cid){const ref=db.collection('items').doc();cid=ref.id;await w('items/'+cid,()=>ref.set({t:'تجهيزات '+roleName(S.role),p:'',o:Date.now(),done:false,pri:1,who:S.role,mine:S.role,ic:'dress'}))}
-  const ref2=db.collection('items').doc();w('items/'+ref2.id,()=>ref2.set({t:r.t.slice(0,200),p:cid,o:Date.now(),done:false,pri:1,who:S.role}));logAct(`أضافت مهمة لها ${nm(r.t)}`)}
+  const ref2=db.collection('items').doc();w('items/'+ref2.id,()=>ref2.set({t:r.t.slice(0,200),p:cid,o:Date.now(),done:false,pri:1,who:S.role}));logGo({k:'item',id:ref2.id})&&logAct(`أضافت مهمة لها ${nm(r.t)}`)}
  else if(a==='open')openItem(id);
  else if(a==='lb'){const l=document.createElement('div');l.className='lb';l.innerHTML=`<img alt="">`;l.firstChild.src=b.dataset.src;l.onclick=()=>l.remove();document.body.append(l)}
- else if(a==='toggle'){const it=byId(id);if(it&&need()){upItem(id,{done:!it.done});logAct(it.done?`رجّعت ${nm(it.t)} لغير منجز`:`خلّصت ${nm(it.t)}`)}}
+ else if(a==='toggle'){const it=byId(id);if(it&&need()){upItem(id,{done:!it.done});logGo({k:'item',id:id})&&logAct(it.done?`رجّعت ${nm(it.t)} لغير منجز`:`خلّصت ${nm(it.t)}`)}}
  else if(a==='additem'||a==='addcat'){
   if(!need())return;const cat=a==='addcat';
   const r=await ask(cat?'فئة جديدة':'بند جديد',[{k:'t',l:'العنوان',req:true},{k:'who',l:'المسؤولة',type:'select',opts:roleOpts(),v:''}]);
   if(!r||r==='DEL')return;const ref=db.collection('items').doc();
-  w('items/'+ref.id,()=>ref.set({t:r.t.slice(0,200),p:cat?'':b.dataset.p,o:Date.now(),done:false,pri:1,who:r.who,...(cat?{ic:'heart'}:{})}));logAct(cat?`أضافت فئة ${nm(r.t)}`:`أضافت ${nm(r.t)} في ${nm(byId(b.dataset.p)?.t)}`);if(cat)S.open.add(ref.id)}
+  w('items/'+ref.id,()=>ref.set({t:r.t.slice(0,200),p:cat?'':b.dataset.p,o:Date.now(),done:false,pri:1,who:r.who,...(cat?{ic:'heart'}:{})}));logGo({k:'item',id:ref.id})&&logAct(cat?`أضافت فئة ${nm(r.t)}`:`أضافت ${nm(r.t)} في ${nm(byId(b.dataset.p)?.t)}`);if(cat)S.open.add(ref.id)}
  else if(a==='addguest'||a==='editguest'){
   if(!need())return;const g=a==='editguest'?S.guests.find(x=>x.id===id):{};if(!g)return;
-  const r=await ask(a==='addguest'?'ضيفة جديدة':'تعديل',[{k:'n',l:'الاسم',req:true,v:g.n},{k:'rel',l:'القرابة',type:'select',opts:[['','—'],...REL.map(x=>[x,x])],v:g.rel||''},{k:'gm',l:'علامة أهل العريس',type:'select',opts:GMARK,v:g.gm||''},{k:'kids',l:'بناتها',type:'multi',opts:S.guests.filter(x=>x.id!==g.id&&!(()=>{let y=g,n=0;while(y&&y.mom&&n++<30){if(y.mom===x.id)return true;y=S.guests.find(z=>z.id===y.mom)}return false})()).sort((a,b)=>(a.o||0)-(b.o||0)).map(x=>[x.id,x.n+(S.guests.filter(y=>y.n===x.n).length>1&&x.tier?' · '+x.tier:'')]),v:S.guests.filter(x=>g.id&&x.mom===g.id).map(x=>x.id)},{k:'st',l:'الحالة',type:'select',opts:ST,v:g.st||'todo'},{k:'note',l:'ملاحظة',v:g.note,ph:'مثلًا: معها بنتين'}],'حفظ',a==='editguest'?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف</button>':'');
-  if(r==='DEL'){if(await confirmBox(`تحذفين ${g.n}؟`)){w('guests/'+id,()=>db.doc('guests/'+id).delete());logAct(`حذفت ${nm(g.n)} من الحضور`)}return}
-  if(!r)return;const data={n:r.n.slice(0,80),rel:r.rel,gm:r.gm,st:r.st,note:r.note.slice(0,200)};
-  let gid=id;if(a==='addguest'){const ref=db.collection('guests').doc();gid=ref.id;w('guests/'+ref.id,()=>ref.set({...data,o:Date.now()}));logAct(`أضافت ${nm(data.n)} للحضور`)}else{w('guests/'+id,()=>db.doc('guests/'+id).update(data));logAct(`عدّلت بيانات ${nm(data.n)}`)}
+  const r=await ask(a==='addguest'?'ضيفة جديدة':'تعديل',[{k:'n',l:'الاسم',req:true,v:g.n},{k:'rel',l:'القرابة',type:'select',opts:[['','—'],...REL.map(x=>[x,x])],v:g.rel||''},{k:'kid',l:'طفل؟',type:'select',opts:[['','لا'],['1','إيه، طفل']],v:g.kid?'1':''},{k:'gm',l:'علامة أهل العريس',type:'select',opts:GMARK,v:g.gm||''},{k:'kids',l:'بناتها',type:'multi',opts:S.guests.filter(x=>x.id!==g.id&&!(()=>{let y=g,n=0;while(y&&y.mom&&n++<30){if(y.mom===x.id)return true;y=S.guests.find(z=>z.id===y.mom)}return false})()).sort((a,b)=>(a.o||0)-(b.o||0)).map(x=>[x.id,x.n+(S.guests.filter(y=>y.n===x.n).length>1&&x.tier?' · '+x.tier:'')]),v:S.guests.filter(x=>g.id&&x.mom===g.id).map(x=>x.id)},{k:'st',l:'الحالة',type:'select',opts:ST,v:g.st||'todo'},{k:'note',l:'ملاحظة',v:g.note,ph:'مثلًا: معها بنتين'}],'حفظ',a==='editguest'?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف</button>':'');
+  if(r==='DEL'){if(await confirmBox(`تحذفين ${g.n}؟`)){w('guests/'+id,()=>db.doc('guests/'+id).delete());logGo({tab:'guests'})&&logAct(`حذفت ${nm(g.n)} من الحضور`)}return}
+  if(!r)return;const data={n:r.n.slice(0,80),rel:r.rel,gm:r.gm,kid:r.kid==='1',st:r.st,note:r.note.slice(0,200)};
+  let gid=id;if(a==='addguest'){const ref=db.collection('guests').doc();gid=ref.id;w('guests/'+ref.id,()=>ref.set({...data,o:Date.now()}));logGo({tab:'guests'})&&logAct(`أضافت ${nm(data.n)} للحضور`)}else{w('guests/'+id,()=>db.doc('guests/'+id).update(data));logGo({tab:'guests'})&&logAct(`عدّلت بيانات ${nm(data.n)}`)}
   const sel=new Set(r.kids||[]);S.guests.forEach(x=>{if(x.id===gid)return;if(sel.has(x.id)&&x.mom!==gid)w('guests/'+x.id,()=>db.doc('guests/'+x.id).update({mom:gid}));else if(!sel.has(x.id)&&x.mom===gid)w('guests/'+x.id,()=>db.doc('guests/'+x.id).update({mom:''}))});if(sel.size)S.gopen.add(gid)}
- else if(a==='gst'){const g=S.guests.find(x=>x.id===id);if(!g||!need())return;const i=ST.findIndex(s=>s[0]===(g.st||'todo'));const nx=ST[(i+1)%ST.length];w('guests/'+id,()=>db.doc('guests/'+id).update({st:nx[0]}));logAct(`غيّرت حالة ${nm(g.n)} إلى ${nx[1]}`)}
+ else if(a==='gst'){const g=S.guests.find(x=>x.id===id);if(!g||!need())return;const i=ST.findIndex(s=>s[0]===(g.st||'todo'));const nx=ST[(i+1)%ST.length];w('guests/'+id,()=>db.doc('guests/'+id).update({st:nx[0]}));logGo({tab:'guests'})&&logAct(`غيّرت حالة ${nm(g.n)} إلى ${nx[1]}`)}
  else if(a==='addev'||a==='editev'){
   if(!need())return;const ev=a==='editev'?S.prog.find(x=>x.id===id):{side:b.dataset.side||'m'};if(!ev)return;
   const r=await ask(a==='addev'?'فقرة جديدة':'تعديل الفقرة',[{k:'tm',l:'الوقت',type:'time',v:ev.tm,req:true},{k:'t',l:'الفقرة',req:true,v:ev.t},{k:'note',l:'تفاصيل',v:ev.note},{k:'who',l:'المسؤولة',type:'select',opts:roleOpts(),v:ev.who||''},{k:'side',l:'القسم',type:'select',opts:[['m','عقد القران'],['w','حفل الملكة']],v:ev.side||'m'}],'حفظ',a==='editev'?'<button class="btn del" type="button" data-del style="width:100%;margin-top:10px">حذف الفقرة</button>':'');
-  if(r==='DEL'){if(await confirmBox(`تحذفين «${ev.t}»؟`)){w('program/'+id,()=>db.doc('program/'+id).delete());logAct(`حذفت فقرة ${nm(ev.t)}`)}return}
+  if(r==='DEL'){if(await confirmBox(`تحذفين «${ev.t}»؟`)){w('program/'+id,()=>db.doc('program/'+id).delete());logGo({tab:'program'})&&logAct(`حذفت فقرة ${nm(ev.t)}`)}return}
   if(!r)return;const data={tm:r.tm,t:r.t.slice(0,120),note:r.note.slice(0,240),who:r.who,side:r.side};
-  if(a==='addev'){const ref=db.collection('program').doc();w('program/'+ref.id,()=>ref.set({...data,o:Date.now()}));logAct(`أضافت فقرة ${nm(data.t)} الساعة ${data.tm}`)}else{w('program/'+id,()=>db.doc('program/'+id).update(data));logAct(`عدّلت فقرة ${nm(data.t)}`)}}
+  if(a==='addev'){const ref=db.collection('program').doc();w('program/'+ref.id,()=>ref.set({...data,o:Date.now()}));logGo({tab:'program'})&&logAct(`أضافت فقرة ${nm(data.t)} الساعة ${data.tm}`)}else{w('program/'+id,()=>db.doc('program/'+id).update(data));logGo({tab:'program'})&&logAct(`عدّلت فقرة ${nm(data.t)}`)}}
 });
 
 /* ---------- data: Supabase ---------- */
@@ -912,12 +945,12 @@ async function boot(){
  db={doc:docRef,collection:colRef};assets=photoStore;
  if(!S.role){try{const p=await db.doc(`data/users/${uid}/profile`).get();if(p.exists&&p.data().role){S.role=String(p.data().role);ls.set('malka-role',S.role)}}catch(e){}}
  const col=(name,key)=>db.collection(name).onSnapshot(s=>{S[key]=s.docs.map(d=>({...d.data(),id:d.id}));S.loaded[key]=true;render()});
- col('items','items');col('guests','guests');col('program','prog');col('appts','appts');col('gallery','gallery');
+ col('items','items');col('guests','guests');col('program','prog');col('appts','appts');col('gallery','gallery');col('board','board');
  db.collection('log').orderBy('at','desc').limit(120).onSnapshot(s=>{S.log=s.docs.map(d=>({...d.data(),id:d.id})).filter(l=>typeof l.at==='number');render()});
  db.collection('roles').onSnapshot(s=>{S.roles=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>(a.o||0)-(b.o||0));S.loaded.roles=true;render()});
  db.doc('settings/main').onSnapshot(s=>{S.set=s.exists?s.data():{};render()});
  await fetchAll();
- if(DS.ready&&!DS.rows.has('settings/imp-guests-1')){try{for(const g of GUEST_SEED){const{id,...d}=g;if(!DS.rows.has('guests/'+id))await db.doc('guests/'+id).set({...d,rel:'',st:'invited',gm:''})}await db.doc('settings/imp-guests-1').set({at:Date.now()});logAct(`أضافت ${GUEST_SEED.length} مدعوة لقائمة الحضور`)}catch(e){console.warn(e)}}
+ if(DS.ready&&!DS.rows.has('settings/imp-guests-1')){try{for(const g of GUEST_SEED){const{id,...d}=g;if(!DS.rows.has('guests/'+id))await db.doc('guests/'+id).set({...d,rel:'',st:'invited',gm:''})}await db.doc('settings/imp-guests-1').set({at:Date.now()});logGo({tab:'guests'})&&logAct(`أضافت ${GUEST_SEED.length} مدعوة لقائمة الحضور`)}catch(e){console.warn(e)}}
  sb.channel('docs-live').on('postgres_changes',{event:'*',schema:'public',table:'docs'},pl=>{
   if(pl.eventType==='DELETE'){if(pl.old&&pl.old.path)DS.rows.delete(pl.old.path)}else if(pl.new&&pl.new.path)DS.rows.set(pl.new.path,{col:pl.new.col,data:pl.new.data||{}});notify()})
  .subscribe(st=>{const was=S.live;S.live=st==='SUBSCRIBED';if(st==='SUBSCRIBED'&&!was)fetchAll();render()});
