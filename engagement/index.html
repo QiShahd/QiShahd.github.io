@@ -374,15 +374,16 @@ nav button{height:46px}nav button svg.i{width:18px;height:18px}nav button span{f
 .gtot{margin-top:14px;font-size:15px;color:var(--mute)}.gtot b{font-family:var(--fh);font-weight:900;font-size:26px;color:var(--ink)}.gtot span{color:var(--ink)}
 .gkid{display:inline-block;font-size:11px;font-weight:400;background:#fbe3c8;color:#8a5a26;border-radius:99px;padding:1px 8px;vertical-align:2px}
 .up-row{align-items:center}.arw.sm{width:26px;height:26px;background:var(--bg)}.arw.sm svg.i{width:11px;height:11px}
-.board{background:#2e3a33;color:#f3f1ea;border-radius:24px;padding:14px;box-shadow:inset 0 0 0 6px #3b4a41,0 10px 24px rgba(30,40,35,.16);position:relative}
-.board::after{content:"";position:absolute;inset-inline-start:22px;bottom:6px;width:40px;height:5px;border-radius:3px;background:#f3f1eacc;transform:rotate(-4deg)}
-.b-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#f3f1eaa6;margin-bottom:6px}
-.b-add{display:inline-flex;align-items:center;gap:4px;min-height:32px;padding:0 12px;border-radius:99px;background:#f3f1ea;color:#2e3a33;font-size:12.5px;font-weight:500}
-.b-add svg.i{width:12px;height:12px}
-.b-e{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;padding:8px 4px;border-top:1px dashed #f3f1ea33}
-.b-e:first-of-type{border-top:0}.b-e .av{width:30px;height:30px;font-size:12px}
-.b-e b{display:block;font-size:12px;font-weight:500;color:#f3f1eaa6}.b-t{display:block;white-space:pre-wrap;font-size:15px;line-height:1.7}
-.b-empty{margin:8px 0 14px;color:#f3f1eab3;font-size:14px}.b-prev{margin:0 0 10px;font-size:12px;color:#f3f1ea99}
+.board{background:#f4f1fa;color:var(--ink);border-radius:20px;padding:10px 12px;border:1px solid #e6e0f0}
+.b-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--mute);margin-bottom:2px}
+.b-add{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:99px;background:#fff;color:var(--ink);font-size:12px;font-weight:500;border:1px solid #e6e0f0}
+.b-add svg.i{width:11px;height:11px}
+.b-e{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:start;padding:6px 2px;border-top:1px dashed #0000001a}
+.b-e:first-of-type{border-top:0}.b-e .av{width:24px;height:24px;font-size:10.5px}
+.b-e b{display:block;font-size:11px;font-weight:500;color:var(--mute)}.b-t{display:block;white-space:pre-wrap;font-size:13.5px;line-height:1.6}
+.b-empty{margin:4px 0 6px;color:var(--mute);font-size:13px}.b-prev{margin:0 0 4px;font-size:11.5px;color:var(--mute)}
+.pcard.lav{background:#e7defa}.pcard.rose{background:#f8dbe3}.pcard .ci{position:relative}.pcard .ci .dotn{top:-4px;inset-inline-end:-4px}
+.pcard .clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.5}.pcard .clamp strong{font-weight:500;color:var(--ink)}.pcard .clamp .more{font-style:normal;color:var(--mute)}
 textarea.inp{min-height:140px;line-height:1.7}
 .costbox{background:var(--bg);border-radius:18px;padding:4px 12px 12px}
 .remrow{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;padding:10px 2px;border-top:1px dashed #0002}.remrow span{color:var(--mute);font-size:13px}.remrow b{font-family:var(--fh);font-weight:900;font-size:20px}
@@ -551,6 +552,10 @@ function boardCard(){const td=dKey(today());const list=S.board.filter(e=>e.d===t
  ${prev&&!list.length?`<p class="b-prev">آخر تحديث (${esc(fmtShort(pd(prev.d)))}): ${esc(prev.txt.slice(0,90))}${prev.txt.length>90?'…':''}</p>`:''}</section>`}
 function boardV(){const days=[...new Set(S.board.map(e=>e.d))].filter(d=>DRE.test(d)).sort().reverse();
  return pageTop('السبـورة','تحديثاتنا اليومية، كل يوم بيومه',{back:1,add:'data-act="addboard"'})+(days.length?days.map(d=>`<p class="grp-h" style="margin-top:18px">${esc(fmtLong(pd(d)))}</p><section class="board">${S.board.filter(e=>e.d===d).sort((a,b)=>(a.at||0)-(b.at||0)).map(bEntry).join('')}</section>`).join(''):`<section class="board"><p class="b-empty">ما فيه شي مكتوب للحين</p></section>`)}
+function miniDuo(up){const l=S.log[0],u=unread(),n=up[0];
+ const nd=n?pd(n.date):null;
+ return `<div class="duo"><button class="pcard lav" data-act="tab" data-tab="updates"><span class="ci">${ic('bell')}${u?`<em class="dotn">${u>9?'9+':u}</em>`:''}</span><b>آخر التحديثـات</b><span class="clamp">${l?`<strong>${esc(roleName(l.by)||'أحد')}</strong> ${esc(l.txt)}`:'ما فيه تحديثات للحين'}</span></button>
+ <button class="pcard rose" data-act="tab" data-tab="upcoming"><span class="ci">${ic('cal')}</span><b>مواعيدنا الجاية</b><span class="clamp">${n?`<strong>${nd.getDate()} ${esc(mon(nd))}</strong> · ${esc(n.t)}${up.length>1?` <em class="more">+${up.length-1}</em>`:''}`:'ما فيه مواعيد جاية'}</span></button></div>`}
 function recentUpd(){const seen=+ls.get('malka-seen')||0;const l=S.log.slice(0,3);
  return secH('آخر التحديثـات','updates')+`<section class="wcard">${l.length?l.map(x=>`<button class="up-row ${x.at>seen&&x.by!==S.role?'new':''}" ${x.go?`data-act="golog" data-id="${esc(x.id)}"`:'data-act="tab" data-tab="updates"'}>${avHtml(x.by)}<p><b>${esc(roleName(x.by)||'أحد')}</b> ${esc(x.txt)}</p></button>`).join(''):'<p class="muted" style="margin:0">أي إضافة أو تعديل أو حذف من أي وحدة فيكم بيطلع هنا</p>'}</section>`}
 function home(){
@@ -561,8 +566,7 @@ function home(){
  return hero()+payBanner()+
  `<button class="dark" data-act="tab" data-tab="progress"><span class="dk-h">وين وصلنـا؟ ${arrowBtn()}</span><span class="dk-b">${ringSvg(T?D/T:0,88,1)}<span class="dk-s">
   <span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></button>`+
- recentUpd()+
- secH('مواعيـدنا الجاية','upcoming')+(up.length?up.slice(0,2).map(e=>tcard(e)).join(''):`<div class="wcard emptyc"><p>ما فيه مواعيد جاية.</p><button class="btn" data-act="addappt">${ic('plus')} موعد</button></div>`)+
+ miniDuo(up)+
  boardCard()+
  (cost?secH('التكاليـف')+`<button class="blk" style="margin-top:0" data-act="tab" data-tab="progress"><span class="ci">${ic('gift')}</span><span style="flex:1"><b>${nf.format(cost)} ريال</b><small>${paidT?`دفعنا ${nf.format(paidT)} · باقي ${nf.format(Math.max(0,cost-paidT))}`:'مجموع التكاليف المسجلة'}</small></span>${ic('arrow')}</button>`:'')+
  secH('التقويـم')+calendar()+
