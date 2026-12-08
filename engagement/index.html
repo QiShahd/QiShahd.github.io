@@ -561,13 +561,13 @@ function home(){
  return hero()+payBanner()+
  `<button class="dark" data-act="tab" data-tab="progress"><span class="dk-h">وين وصلنـا؟ ${arrowBtn()}</span><span class="dk-b">${ringSvg(T?D/T:0,88,1)}<span class="dk-s">
   <span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></button>`+
- boardCard()+
+ recentUpd()+
  secH('مواعيـدنا الجاية','upcoming')+(up.length?up.slice(0,2).map(e=>tcard(e)).join(''):`<div class="wcard emptyc"><p>ما فيه مواعيد جاية.</p><button class="btn" data-act="addappt">${ic('plus')} موعد</button></div>`)+
- galleryStrip()+
+ boardCard()+
+ (cost?secH('التكاليـف')+`<button class="blk" style="margin-top:0" data-act="tab" data-tab="progress"><span class="ci">${ic('gift')}</span><span style="flex:1"><b>${nf.format(cost)} ريال</b><small>${paidT?`دفعنا ${nf.format(paidT)} · باقي ${nf.format(Math.max(0,cost-paidT))}`:'مجموع التكاليف المسجلة'}</small></span>${ic('arrow')}</button>`:'')+
  secH('التقويـم')+calendar()+
  `<div class="duo"><button class="pcard sage" data-act="tab" data-tab="guests"><span class="ci">${ic('ppl')}</span><b>الحضـور</b><span>${S.guests.length} ضيفة · ${gy} أكدت</span></button><button class="pcard champ" data-act="tab" data-tab="program"><span class="ci">${ic('clock')}</span><b>فقـرات اليوم</b><span>عقد القران ثم حفل الملكة</span></button></div>`+
- recentUpd()+
- (cost?`<button class="blk" data-act="tab" data-tab="progress"><span class="ci">${ic('gift')}</span><span style="flex:1"><b>${nf.format(cost)} ريال</b><small>${paidT?`دفعنا ${nf.format(paidT)} · باقي ${nf.format(Math.max(0,cost-paidT))}`:'مجموع التكاليف المسجلة'}</small></span>${ic('arrow')}</button>`:'')+
+ galleryStrip()+
  `<p class="muted" style="text-align:center;margin-top:18px"><span class="live ${S.live?'':'off'}"><i></i>${S.live?'متصلة، أي تعديل يوصل للكل مباشرة':'جاري الاتصال…'}</span></p>`}
 const backBtn=()=>'';
 function progressV(){
