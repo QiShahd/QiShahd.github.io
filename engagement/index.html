@@ -392,6 +392,12 @@ textarea.inp{min-height:140px;line-height:1.7}
 .paybn{display:flex;align-items:center;gap:10px;width:100%;text-align:start;margin-top:12px;padding:12px 14px;border-radius:20px;background:#fdf0dc;color:#6b4a1f}
 .paybn.late{background:#fbd9d9;color:#8a2c2c}.paybn b{display:block;font-size:14.5px}.paybn small{font-size:12.5px;opacity:.8}.paybn .ci{background:#fff8;}
 [hidden]{display:none!important}
+.csum{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}.csum>div{background:#fff;border-radius:20px;padding:12px 14px}.csum .big{grid-column:1/-1;background:var(--ink);color:#fff}
+.csum small{display:block;font-size:12px;color:var(--mute)}.csum .big small{color:#fff9}.csum b{font-family:var(--fh);font-weight:900;font-size:22px;font-variant-numeric:tabular-nums}.csum .big b{font-size:30px}
+.cst{display:flex;align-items:center;gap:10px;width:100%;text-align:start;padding:10px 2px;border-top:1px solid var(--ln)}.cst:first-child{border-top:0}
+.cst-b{flex:1;min-width:0}.cst-b b{display:block;font-weight:500;font-size:15px}.cst-b small{font-size:12px;color:var(--mute)}
+.cst-v{display:flex;flex-direction:column;align-items:flex-end;gap:4px}.cst-v>b{font-family:var(--fh);font-weight:900;font-size:17px;font-variant-numeric:tabular-nums}
+.pill.late{background:#fbd9d9;color:#8a2c2c}.pill.ok{background:#d9e6c3;color:#5f7448;display:inline-flex;align-items:center}.pill.ok svg.i{width:11px;height:11px}
 </style>
 </head>
 <body>
@@ -553,6 +559,20 @@ function boardCard(){const td=dKey(today());const list=S.board.filter(e=>e.d===t
  ${prev&&!list.length?`<p class="b-prev">آخر تحديث (${esc(fmtShort(pd(prev.d)))}): ${esc(prev.txt.slice(0,90))}${prev.txt.length>90?'…':''}</p>`:''}</section>`}
 function boardV(){const days=[...new Set(S.board.map(e=>e.d))].filter(d=>DRE.test(d)).sort().reverse();
  return pageTop('السبـورة','تحديثاتنا اليومية، كل يوم بيومه',{back:1,add:'data-act="addboard"'})+(days.length?days.map(d=>`<p class="grp-h" style="margin-top:18px">${esc(fmtLong(pd(d)))}</p><section class="board">${S.board.filter(e=>e.d===d).sort((a,b)=>(a.at||0)-(b.at||0)).map(bEntry).join('')}</section>`).join(''):`<section class="board"><p class="b-empty">ما فيه شي مكتوب للحين</p></section>`)}
+function costsV(){
+ const its=S.items.filter(i=>num(i.cost)>0),t0=today().getTime();
+ const tot=its.reduce((a,i)=>a+num(i.cost),0),paid=its.reduce((a,i)=>a+Math.min(num(i.paid),num(i.cost)),0);
+ const due=its.filter(i=>rem(i)>0).sort((a,b)=>(a.payDate||'9')<(b.payDate||'9')?-1:(a.payDate||'9')>(b.payDate||'9')?1:rem(b)-rem(a));
+ const done=its.filter(i=>num(i.paid)>0).sort((a,b)=>num(b.paid)-num(a.paid));
+ const sub=i=>{const r=rootOf(i);return r&&r!==i?r.t:''};
+ const dueRow=i=>{let dt='';if(i.payDate&&DRE.test(i.payDate)){const dd=Math.round((pd(i.payDate).getTime()-t0)/864e5);dt=`<span class="pill ${dd<0?'late':dd<=3?'pay':'lav'}">${dd<0?'فات موعده':dd===0?'اليوم':dd===1?'بكرة':esc(fmtShort(pd(i.payDate)))}</span>`}else dt='<span class="pill">بدون موعد</span>';
+  return `<button class="cst" data-act="open" data-id="${esc(i.id)}"><span class="cst-b"><b>${esc(i.t)}</b><small>${num(i.paid)?`دفعنا ${nf.format(num(i.paid))} من ${nf.format(num(i.cost))}`:`ما دفعنا شي من ${nf.format(num(i.cost))}`}${sub(i)?' · '+esc(sub(i)):''}</small></span><span class="cst-v"><b>${nf.format(rem(i))}</b>${dt}</span></button>`};
+ const paidRow=i=>`<button class="cst" data-act="open" data-id="${esc(i.id)}"><span class="cst-b"><b>${esc(i.t)}</b><small>${rem(i)?`عربون · باقي ${nf.format(rem(i))}`:'مدفوع بالكامل'}${sub(i)?' · '+esc(sub(i)):''}</small></span><span class="cst-v"><b>${nf.format(Math.min(num(i.paid),num(i.cost)))}</b>${rem(i)?'':`<span class="pill ok">${ic('check')}</span>`}</span></button>`;
+ return pageTop('التكاليـف','كل اللي سجلناه من أسعار ودفعات، بالريال',{back:1})+
+ `<div class="csum"><div class="big"><small>الإجمالي</small><b>${nf.format(tot)}</b></div><div><small>دفعنا</small><b>${nf.format(paid)}</b></div><div><small>باقي علينا</small><b>${nf.format(Math.max(0,tot-paid))}</b></div></div>`+
+ `<p class="grp-h" style="margin-top:20px">الدفعات الباقية</p><section class="wcard">${due.length?due.map(dueRow).join(''):'<p class="muted" style="margin:0">ما عليكم شي، كل شي مدفوع</p>'}</section>`+
+ `<p class="grp-h" style="margin-top:20px">اللي دفعناه</p><section class="wcard">${done.length?done.map(paidRow).join(''):'<p class="muted" style="margin:0">ما سجلتوا أي دفعة للحين. افتحي البند واكتبي المبلغ في «دفعنا».</p>'}</section>`+
+ (its.length?'':'<p class="muted" style="text-align:center;margin-top:14px">سجلي التكلفة من داخل أي بند في التجهيزات</p>')}
 function miniDuo(up){const l=S.log[0],u=unread(),n=up[0];
  const nd=n?pd(n.date):null;
  return `<div class="duo"><button class="pcard lav" data-act="tab" data-tab="updates"><span class="ci">${ic('bell')}${u?`<em class="dotn">${u>9?'9+':u}</em>`:''}</span><b>آخر التحديثـات</b><span class="clamp">${l?`<strong>${esc(roleName(l.by)||'أحد')}</strong> ${esc(l.txt)}`:'ما فيه تحديثات للحين'}</span></button>
@@ -569,7 +589,7 @@ function home(){
   <span><i>${ic('list')}</i><b>${T}</b><small>كل البنود</small></span><span><i>${ic('check')}</i><b>${D}</b><small>خلصت</small></span><span><i>${ic('clock')}</i><b>${T-D}</b><small>باقية</small></span></span></span></button>`+
  miniDuo(up)+
  boardCard()+
- (cost?secH('التكاليـف')+`<button class="blk" style="margin-top:0" data-act="tab" data-tab="progress"><span class="ci">${ic('gift')}</span><span style="flex:1"><b>${nf.format(cost)} ريال</b><small>${paidT?`دفعنا ${nf.format(paidT)} · باقي ${nf.format(Math.max(0,cost-paidT))}`:'مجموع التكاليف المسجلة'}</small></span>${ic('arrow')}</button>`:'')+
+ (cost?secH('التكاليـف','costs')+`<button class="blk" style="margin-top:0" data-act="tab" data-tab="costs"><span class="ci">${ic('gift')}</span><span style="flex:1"><b>${nf.format(cost)} ريال</b><small>مجموع التكاليف</small></span>${ic('chev')}</button>`:'')+
  secH('التقويـم')+calendar()+
  `<div class="duo"><button class="pcard sage" data-act="tab" data-tab="guests"><span class="ci">${ic('ppl')}</span><b>الحضـور</b><span>${S.guests.length} ضيفة · ${gy} أكدت</span></button><button class="pcard champ" data-act="tab" data-tab="program"><span class="ci">${ic('clock')}</span><b>فقـرات اليوم</b><span>عقد القران ثم حفل الملكة</span></button></div>`+
  galleryStrip()+
@@ -694,9 +714,9 @@ function saveOrder(el){
  if(ch){const p=el.dataset.p;logGo((col==='guests'?{tab:'guests'}:{tab:'prep'}))&&logAct(col==='guests'?'رتّبت قائمة الحضور':p?`رتّبت بنود ${nm(byId(p)?.t)}`:'رتّبت الفئات')}}
 function render(){
  if(S.dragging){S.pendingRender=true;return}
- const v={home,prep,guests,program,mine,progress:progressV,upcoming:upcomingV,updates:updatesV,gallery:galleryV,board:boardV}[S.tab]||home;
+ const v={home,prep,guests,program,mine,progress:progressV,upcoming:upcomingV,updates:updatesV,gallery:galleryV,board:boardV,costs:costsV}[S.tab]||home;
  $('#app').innerHTML=v();
- $('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-tab="${k}" ${(S.tab===k||(k==='home'&&['progress','program','updates','guests','gallery','board'].includes(S.tab)))?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
+ $('#nav').innerHTML=TABS.map(([k,l,i])=>`<button data-act="tab" data-tab="${k}" ${(S.tab===k||(k==='home'&&['progress','program','updates','guests','gallery','board','costs'].includes(S.tab)))?'aria-current="page"':''} aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('');
  tick();
  if(S.reorder&&S.tab==='prep'||S.greorder&&S.tab==='guests')makeSortable($('#app'));
  if(S.tab==='updates'&&S.log.length)ls.set('malka-seen',String(Math.max(+ls.get('malka-seen')||0,S.log[0].at)));
@@ -848,7 +868,7 @@ document.addEventListener('click',async e=>{
  if(a==='tab'){S.tab=b.dataset.tab;S.reorder=false;S.greorder=false;closeLayer();render();scrollTo(0,0)}
  else if(a==='settings')settingsSheet();
  else if(a==='me')meSheet();
- else if(a==='golog'){const l=S.log.find(x=>x.id===id),go=l&&l.go;if(!go)return;const tabs=['home','prep','upcoming','mine','guests','program','gallery','progress','updates','board'];
+ else if(a==='golog'){const l=S.log.find(x=>x.id===id),go=l&&l.go;if(!go)return;const tabs=['home','prep','upcoming','mine','guests','program','gallery','progress','updates','board','costs'];
   if(go.k==='item'){if(byId(go.id)){S.tab='prep';const rt=rootOf(byId(go.id));if(rt)S.open.add(rt.id);render();openItem(go.id)}else{toast('البند هذا انحذف');S.tab='prep';render()}}
   else if(tabs.includes(go.tab)){S.tab=go.tab;render();scrollTo(0,0)}}
  else if(a==='addboard'||a==='editboard'){
@@ -997,7 +1017,7 @@ render();
 }
 </script>
 <script>
-/*APPV*/const APP_V='202612081252';
+/*APPV*/const APP_V='202612081300';
 (function(){const chk=async()=>{try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/\/\*APPV\*\/const APP_V='(\d+)'/);
  if(m&&m[1]>APP_V){const k='appv-reload-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}catch(e){}};
  addEventListener('load',()=>setTimeout(chk,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
