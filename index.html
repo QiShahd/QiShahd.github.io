@@ -254,6 +254,7 @@ input,textarea,select{font:inherit;color:inherit}
 .cal .c.today.done{box-shadow:inset 0 0 0 2px var(--ink)}
 .cal .c .ds{display:flex;gap:2px;height:4px}
 .cal .c .ds i{width:4px;height:4px;border-radius:50%}
+.cal .c .ds i.pd{box-shadow:inset 0 0 0 1.2px #FF5A8A;width:5px;height:5px;margin-top:-.5px}
 .legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--mut);margin-top:12px}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .legend i{width:10px;height:10px;border-radius:4px;display:inline-block}
@@ -1390,12 +1391,12 @@ function viewCal() {
   const first = new Date(y, m - 1, 1), nDays = new Date(y, m, 0).getDate();
   let g = DAYS_S.map(d => `<div class="dn">${d}</div>`).join('');
   for (let i = 0; i < first.getDay(); i++) g += '<div class="c out"></div>';
-  let planned = 0, done = 0;
+  let planned = 0, done = 0; const PRED = predDays();
   for (let d = 1; d <= nDays; d++) {
     const k = `${y}-${pad(m)}-${pad(d)}`, D = peek(k), w = workoutFor(k), dn = isDone(k);
     if (w && k <= t) planned++; if (dn) done++;
-    const dots = [D.period ? '#FF5A8A' : '', (D.water || 0) >= waterGoal(k) ? '#3D8BFF' : '', (D.steps || 0) >= S.settings.stepsGoal ? '#34C759' : '', lvlSleep(sleepMins(D.sleep))[0] === 'ok' ? '#8E6CFF' : ''].filter(Boolean);
-    g += `<button class="c ${w && !dn ? 'plan' : ''} ${!w && !dn && skippedW(k) ? 'skip' : ''} ${dn ? 'done' : ''} ${k === t ? 'today' : ''}" onclick="A.daySheet('${k}')">${d}<span class="ds">${dots.map(c => `<i style="background:${c}"></i>`).join('')}</span></button>`;
+    const dots = [D.period ? '#FF5A8A' : PRED.has(k) && k >= t ? 'pred' : '', (D.water || 0) >= waterGoal(k) ? '#3D8BFF' : '', (D.steps || 0) >= S.settings.stepsGoal ? '#34C759' : '', lvlSleep(sleepMins(D.sleep))[0] === 'ok' ? '#8E6CFF' : ''].filter(Boolean);
+    g += `<button class="c ${w && !dn ? 'plan' : ''} ${!w && !dn && skippedW(k) ? 'skip' : ''} ${dn ? 'done' : ''} ${k === t ? 'today' : ''}" onclick="A.daySheet('${k}')">${d}<span class="ds">${dots.map(c => c === 'pred' ? '<i class="pd"></i>' : `<i style="background:${c}"></i>`).join('')}</span></button>`;
   }
   const sch = S.settings.schedule;
   const schRows = DAYS_AR.map((dn, i) => `<tr><td>${dn}</td><td><select style="border:0;background:#F2F3F5;border-radius:10px;padding:7px 10px;font-size:14px" onchange="A.setSched(${i},this.value)">
@@ -1403,7 +1404,7 @@ function viewCal() {
   return header('التواريخ ميلادية', 'التقويـم')
     + `<div class="card"><div class="cal-h"><button class="iconbtn" style="width:36px;height:36px" onclick="A.calNav(-1)">${I.chevR}</button><b>${MONTHS[m - 1]} ${y}</b><button class="iconbtn" style="width:36px;height:36px" onclick="A.calNav(1)">${I.chevL}</button></div>
       <div class="cal">${g}</div>
-      <div class="legend"><span><i style="background:linear-gradient(140deg,#FF8A5B,#7C97FF)"></i>تمرين منجز</span><span><i style="box-shadow:inset 0 0 0 1.5px #111"></i>تمرين مخطط</span><span><i style="background:#3D8BFF;border-radius:50%"></i>ماء</span><span><i style="background:#34C759;border-radius:50%"></i>خطوات</span><span><i style="background:#8E6CFF;border-radius:50%"></i>نوم</span><span><i style="background:#FF5A8A;border-radius:50%"></i>دورة</span></div></div>
+      <div class="legend"><span><i style="background:linear-gradient(140deg,#FF8A5B,#7C97FF)"></i>تمرين منجز</span><span><i style="box-shadow:inset 0 0 0 1.5px #111"></i>تمرين مخطط</span><span><i style="background:#3D8BFF;border-radius:50%"></i>ماء</span><span><i style="background:#34C759;border-radius:50%"></i>خطوات</span><span><i style="background:#8E6CFF;border-radius:50%"></i>نوم</span><span><i style="background:#FF5A8A;border-radius:50%"></i>دورة</span><span><i style="box-shadow:inset 0 0 0 1.5px #FF5A8A;border-radius:50%"></i>دورة متوقعة</span></div></div>
     ${(() => { const ci = cycleInfo(); return `<button class="card cyc big" onclick="A.period(todayKey())" style="width:100%"><span class="cyc-ic">🌸</span><span class="tx"><b>الدورة الشهرية</b><span>${ci ? `اليوم ${ci.cd} · ${ci.phase[0]} · المتوقعة ${fmtLong(ci.next)}` : 'سجّلي أيامها وأتوقع لك الجاية'}</span></span>${I.chevL}</button>`; })()}
     <div class="stats" style="grid-template-columns:repeat(2,1fr);margin-bottom:12px"><div><b>${done}</b><span>تمرين منجز هالشهر</span></div><div><b>${planned ? Math.round(Math.min(done, planned) / planned * 100) : 0}%</b><span>الالتزام بالأيام المخططة</span></div></div>
     <div class="sec"><h2>أيـام التمريـن</h2></div>
@@ -2181,12 +2182,26 @@ function cycleInfo(today = todayKey()) {
   const untilNext = diffDays(today, next);
   return { cs, avg, pl, last, cd, next, untilNext, phase, inP, gapsN: gaps.length, preWeight: (untilNext >= 0 && untilNext <= 5) || inP };
 }
+function predStarts(n = 13) {
+  const ci = cycleInfo(); if (!ci) return [];
+  const t = todayKey(); let nx = ci.next; const out = [];
+  // لو تأخرت عن المتوقع، الجاية تُحسب من اليوم
+  if (!ci.inP && nx < t) nx = t;
+  if (ci.inP) nx = addDays(ci.last.start, ci.avg);
+  for (let i = 0; i < n; i++) out.push(addDays(nx, i * ci.avg));
+  return out;
+}
+function predDays(n = 13) {
+  const ci = cycleInfo(), set = new Set(); if (!ci) return set;
+  for (const s0 of predStarts(n)) for (let i = 0; i < ci.pl; i++) set.add(addDays(s0, i));
+  return set;
+}
 function periodSheet(sel = todayKey()) {
   const st = { m: sel.slice(0, 7), sel };
   const draw = c => {
     const ci = cycleInfo(); const t = todayKey();
     const [y, m] = st.m.split('-').map(Number); const first = new Date(y, m - 1, 1), nD = new Date(y, m, 0).getDate();
-    const pred = new Set(); if (ci) for (let i = 0; i < ci.pl; i++) pred.add(addDays(ci.next, i));
+    const pred = predDays();
     let g = DAYS_S.map(d => `<div class="dn">${d}</div>`).join(''); for (let i = 0; i < first.getDay(); i++) g += '<div></div>';
     for (let d = 1; d <= nD; d++) { const k = `${y}-${pad(m)}-${pad(d)}`, on = !!peek(k).period; g += `<button class="pc ${on ? 'on' : ''} ${!on && pred.has(k) ? 'pred' : ''} ${k === t ? 'today' : ''} ${k === st.sel ? 'sel' : ''}" data-k="${k}">${d}${(peek(k).sym || []).length ? '<i></i>' : ''}</button>`; }
     const D = peek(st.sel), sy = D.sym || [];
@@ -2196,6 +2211,7 @@ function periodSheet(sel = todayKey()) {
       <div class="row2" style="margin-bottom:12px"><button class="pill dark" id="pStartT">${peek(t).period ? 'اليوم من أيام الدورة ✓' : 'بدأت الدورة اليوم'}</button><button class="pill" style="background:#fff" id="pEndT">خلصت</button></div>
       <div class="card"><div class="cal-h"><button class="iconbtn" style="width:34px;height:34px" id="pPrev">${I.chevR}</button><b>${MONTHS[m - 1]} ${y}</b><button class="iconbtn" style="width:34px;height:34px" id="pNext">${I.chevL}</button></div>
         <div class="pcal">${g}</div><div class="legend"><span><i style="background:#FF5A8A"></i>أيام الدورة</span><span><i style="box-shadow:inset 0 0 0 1.5px #FF5A8A;background:#FFF0F4"></i>متوقعة</span><span>اضغطي على يوم لتسجيله أو إلغائه</span></div></div>
+      ${ci ? `<div class="card"><h3>الدورات الجاية (تقديرية)</h3><table class="tbl" style="margin-top:6px">${predStarts(6).map(p0 => `<tr><td>${fmtLong(p0)}</td><td style="font-family:var(--ar)">بعد ${diffDays(t, p0)} يوم · ${ci.pl} أيام تقريبًا</td></tr>`).join('')}</table><p class="hint" style="margin:8px 4px 0">التوقع يتحسن كل ما سجلتي دورات أكثر.</p></div>` : ''}
       <div class="card"><h3>أعراض ${st.sel === t ? 'اليوم' : fmtLong(st.sel)}</h3><div class="chips" style="margin-top:10px">${SYMS.map(x => `<button class="chip ${sy.includes(x) ? 'on' : ''}" style="background:${sy.includes(x) ? '' : '#F2F3F5'}" data-s="${x}">${x}</button>`).join('')}</div></div>
       ${ci && ci.cs.length ? `<div class="card"><h3>السجل</h3><table class="tbl" style="margin-top:6px">${[...ci.cs].reverse().slice(0, 8).map((cy, i, arr) => { const nx = ci.cs[ci.cs.indexOf(cy) + 1]; return `<tr><td>${fmtLong(cy.start)}</td><td style="font-family:var(--ar)">${cy.len} أيام${nx ? ' · دورة ' + diffDays(cy.start, nx.start) + ' يوم' : ''}</td></tr>`; }).join('')}</table></div>` : ''}
       <p class="hint">التوقعات تقديرية من سجلك، وتتحسن كل ما سجلتي أكثر. غياب الدورة 3 شهور مع التمرين أو الأكل القليل يستاهل مراجعة طبيبة.</p>`;
