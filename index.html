@@ -557,6 +557,8 @@ input,textarea,select{font:inherit;color:inherit}
 
 
 .corehead{display:flex;flex-direction:column;gap:2px;margin:18px 6px 8px}.corehead b{font-size:20px;font-weight:800}.corehead span{font-size:13px;color:var(--mut)}
+
+#coreCard .it .num,.sheet .it .num{unicode-bidi:isolate;direction:ltr;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -571,8 +573,6 @@ const WORKOUTS = {
       {id:'legcurl', v:'https://youtu.be/WGih6WFr3uI', aen:'Single-Leg Hamstring Bridge', av:'https://youtu.be/cWiHUKPNYHk', ar:'جهاز ثني الأرجل (خلفي)', en:'Lying Leg Curl Machine', sets:3, reps:'12-15', rest:'60-90', tip:'تحركي ببطء واعصري الفخذ الخلفي في النهاية.', alt:'جسر الفخذ الخلفي بساق واحدة', sk:'legcurl'},
       {id:'abduction', v:'https://youtu.be/H98IP8rARy4', aen:'Glute Kickback', av:'https://youtu.be/BNDw4ciQoQI', ar:'جهاز تبعيد الأرجل', en:'Hip Abduction Machine', sets:3, reps:'15-20', rest:'60-90', tip:'افتحي ساقيك ضد المقاومة واعصري الجانب.', alt:'رفس خلفي للمؤخرة', sk:'abduction'},
       {id:'calfseat', v:'https://youtu.be/2Q-HQ3mnePg', aen:'Standing Calf Raise', av:'https://youtu.be/3ZRe_QpvRPg', ar:'رفع السمانة جالسة', en:'Seated Calf Raise', sets:3, reps:'15-20', rest:'60-90', tip:'تحركي ببطء واعصري السمانة في أعلى الحركة.', alt:'رفع السمانة واقفة', sk:'calfseat'},
-      {id:'abdecl', v:'https://www.youtube.com/results?search_query=weighted+decline+crunch+plate+behind+head', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش على البنش المائل بوزن خلف الرأس', en:'Weighted Decline Crunch', sets:3, reps:'12-15', rest:'60', tip:'ثبّتي رجلك تحت المساند، وامسكي الطارة أو الدمبل خلف راسك. ارفعي بانحناءة من البطن مو بسحب الرقبة، وطلّعي النفس فوق. انزلي ببطء لين قبل ما يلمس ظهرك البنش، عشان يبقى الشد على البطن.', alt:'كرنش أرضي', sk:'abdecl', abs:true},
-      {id:'abcable', v:'https://www.youtube.com/watch?v=2-qTH6z6j28', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش بالكيبل على الركب', en:'Kneeling Cable Crunch', sets:3, reps:'12-15', rest:'60', tip:'انزلي على ركبك قدام الكيبل والحبل عند راسك. قرّبي صدرك من حوضك بانحناءة من البطن، والحوض ثابت ما يرجع لورا. لا تسحبين بيدينك، اليدين بس ماسكة الحبل.', alt:'كرنش أرضي', sk:'abcable', abs:true},
     ]},
   d2: { id:'d2', short:'علوي أ', title:'علوي أ', kt:'علـوي أ', sub:'ظهر وصدر', en:'UPPER A', zone:'upper', grad:'g-work2',
     ex:[
@@ -582,8 +582,6 @@ const WORKOUTS = {
       {id:'facepull', v:'https://youtu.be/0Po47vvj9g4', aen:'Superman', av:'https://youtu.be/LZoWdePF1NQ', ar:'سحب للوجه بالكيبل', en:'Cable Face Pull', sets:3, reps:'15', rest:'60-90', tip:'اسحبي الحبل نحو وجهك مع فتح المرفقين لتنشيط أعلى الظهر.', alt:'سوبرمان (تقوية أسفل الظهر)', sk:'facepull'},
       {id:'ccurl', v:'https://youtu.be/njLoCel5lUI', aen:'Barbell Biceps Curl', av:'https://youtu.be/N5x5M1x1Gd0', ar:'مرجحة بايسبس بالكيبل', en:'Cable Biceps Curl', sets:3, reps:'12', rest:'60-90', tip:'حافظي على شد ثابت طوال الحركة بدون تأرجح.', alt:'مرجحة بايسبس بالبار', sk:'ccurl'},
       {id:'pushdown', v:'https://youtu.be/-xa-6cQaZKY', aen:'Cable Triceps Pushdown', av:'https://youtu.be/LXkCrxn3caQ', ar:'دفع الترايسبس بالحبل', en:'Rope Triceps Pushdown', sets:3, reps:'12', rest:'60-90', tip:'افتحي الحبل في الأسفل واعصري الترايسبس بالكامل.', alt:'دفع الترايسبس بالكيبل', sk:'pushdown'},
-      {id:'abdecl', v:'https://www.youtube.com/results?search_query=weighted+decline+crunch+plate+behind+head', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش على البنش المائل بوزن خلف الرأس', en:'Weighted Decline Crunch', sets:3, reps:'12-15', rest:'60', tip:'ثبّتي رجلك تحت المساند، وامسكي الطارة أو الدمبل خلف راسك. ارفعي بانحناءة من البطن مو بسحب الرقبة، وطلّعي النفس فوق. انزلي ببطء لين قبل ما يلمس ظهرك البنش، عشان يبقى الشد على البطن.', alt:'كرنش أرضي', sk:'abdecl', abs:true},
-      {id:'abcable', v:'https://www.youtube.com/watch?v=2-qTH6z6j28', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش بالكيبل على الركب', en:'Kneeling Cable Crunch', sets:3, reps:'12-15', rest:'60', tip:'انزلي على ركبك قدام الكيبل والحبل عند راسك. قرّبي صدرك من حوضك بانحناءة من البطن، والحوض ثابت ما يرجع لورا. لا تسحبين بيدينك، اليدين بس ماسكة الحبل.', alt:'كرنش أرضي', sk:'abcable', abs:true},
     ]},
   d3: { id:'d3', short:'سفلي ب', title:'سفلي ب', kt:'سفلـي ب', sub:'فخذ أمامي ومؤخرة', en:'LOWER B', zone:'lower', grad:'g-work3',
     ex:[
@@ -593,8 +591,6 @@ const WORKOUTS = {
       {id:'legext', v:'https://youtu.be/4ZDm5EbiFI8', aen:'Step-Up', av:'https://youtu.be/9ZknEYboBOQ', ar:'جهاز تمديد الأرجل', en:'Leg Extension Machine', sets:3, reps:'12-15', rest:'60-90', tip:'ارفعي بتحكم واعصري الفخذ في الأعلى بدون اندفاع.', alt:'الصعود على المنصة', sk:'legext'},
       {id:'adduction', v:'https://youtu.be/CjAVezAggkI', aen:'Side-Lying Leg Raise', av:'https://youtu.be/jgh6sGwtTwk', ar:'جهاز ضم الأرجل', en:'Hip Adduction Machine', sets:3, reps:'15', rest:'60-90', tip:'اضغطي ساقيك للداخل ببطء واعصري الفخذ الداخلي.', alt:'رفع الساق جانبيًا (مستلقية)', sk:'adduction'},
       {id:'calfstep', v:'https://youtu.be/NPWkc5-6qD0', aen:'Leg Press Calf Raise', av:'https://youtu.be/dhRz1Ns60Zg', ar:'رفع السمانة على درجة', en:'Calf Raise on Step', sets:3, reps:'15-20', rest:'60-90', tip:'كعبك خارج الدرجة، انزلي لأقصى مدى ثم ارفعي لأعلى نقطة.', alt:'سمانة على جهاز الضغط', sk:'calfstep'},
-      {id:'abdecl', v:'https://www.youtube.com/results?search_query=weighted+decline+crunch+plate+behind+head', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش على البنش المائل بوزن خلف الرأس', en:'Weighted Decline Crunch', sets:3, reps:'12-15', rest:'60', tip:'ثبّتي رجلك تحت المساند، وامسكي الطارة أو الدمبل خلف راسك. ارفعي بانحناءة من البطن مو بسحب الرقبة، وطلّعي النفس فوق. انزلي ببطء لين قبل ما يلمس ظهرك البنش، عشان يبقى الشد على البطن.', alt:'كرنش أرضي', sk:'abdecl', abs:true},
-      {id:'abcable', v:'https://www.youtube.com/watch?v=2-qTH6z6j28', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش بالكيبل على الركب', en:'Kneeling Cable Crunch', sets:3, reps:'12-15', rest:'60', tip:'انزلي على ركبك قدام الكيبل والحبل عند راسك. قرّبي صدرك من حوضك بانحناءة من البطن، والحوض ثابت ما يرجع لورا. لا تسحبين بيدينك، اليدين بس ماسكة الحبل.', alt:'كرنش أرضي', sk:'abcable', abs:true},
     ]},
   d4: { id:'d4', short:'علوي ب', title:'علوي ب', kt:'علـوي ب', sub:'كتف وذراع وكور', en:'UPPER B', zone:'upper', grad:'g-work4',
     ex:[
@@ -603,8 +599,6 @@ const WORKOUTS = {
       {id:'spress', v:'https://youtu.be/URsPE-HAGIg', aen:'Barbell Overhead Press', av:'https://youtu.be/2yjwXTZQDDI', ar:'ضغط الكتف بالدمبل', en:'Dumbbell Shoulder Press', sets:3, reps:'8-10', rest:'90-120', tip:'ادفعي لأعلى بدون قفل المرفقين بالكامل.', alt:'ضغط الكتف بالبار', sk:'spress', main:true},
       {id:'lateral', v:'https://youtu.be/XPPfnSEATJA', aen:'Rear Delt Fly', av:'https://youtu.be/p1yQnTNE808', ar:'رفرفة جانبية', en:'Dumbbell Lateral Raise', sets:3, reps:'12-15', rest:'60-90', tip:'ارفعي لمستوى الكتف فقط وقودي الحركة بمرفقك.', alt:'رفرفة خلفية', sk:'lateral'},
       {id:'pecdeck', v:'https://youtu.be/K2VJ4HeXb4s', aen:'Cable Crossover', av:'https://youtu.be/hhruLxo9yZU', ar:'جهاز التفتيح (بيك ديك)', en:'Pec Deck Machine Fly', sets:3, reps:'12-15', rest:'60-90', tip:'اجمعي ذراعيك قدامك ببطء واعصري الصدر في المنتصف.', alt:'تقاطع الكيبل للصدر', sk:'pecdeck'},
-      {id:'abdecl', v:'https://www.youtube.com/results?search_query=weighted+decline+crunch+plate+behind+head', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش على البنش المائل بوزن خلف الرأس', en:'Weighted Decline Crunch', sets:3, reps:'12-15', rest:'60', tip:'ثبّتي رجلك تحت المساند، وامسكي الطارة أو الدمبل خلف راسك. ارفعي بانحناءة من البطن مو بسحب الرقبة، وطلّعي النفس فوق. انزلي ببطء لين قبل ما يلمس ظهرك البنش، عشان يبقى الشد على البطن.', alt:'كرنش أرضي', sk:'abdecl', abs:true},
-      {id:'abcable', v:'https://www.youtube.com/watch?v=2-qTH6z6j28', aen:'Floor Crunch', av:'https://youtu.be/XY8KzdDcMFg', ar:'كرنش بالكيبل على الركب', en:'Kneeling Cable Crunch', sets:3, reps:'12-15', rest:'60', tip:'انزلي على ركبك قدام الكيبل والحبل عند راسك. قرّبي صدرك من حوضك بانحناءة من البطن، والحوض ثابت ما يرجع لورا. لا تسحبين بيدينك، اليدين بس ماسكة الحبل.', alt:'كرنش أرضي', sk:'abcable', abs:true},
     ]},
 };
 
@@ -616,7 +610,8 @@ const GUIDE_CORE = [
   {id:'c_bird', v:'https://youtu.be/ZdAHe9_HeEw', ar:'الكلب الطائر', en:'Bird Dog', dose:'3 × 10 لكل جهة', tip:'من وضع اليدين والركبتين، مدي ذراع وساق معاكسة وثبتي مع شد الجذع.', sk:'birddog'},
   {id:'c_bridge', v:'https://youtu.be/J_2ImNPjxtc', ar:'جسر المؤخرة مع شد البطن', en:'Braced Glute Bridge', dose:'3 × 12', tip:'ارفعي حوضك مع شد البطن وإبقاء أسفل الظهر مستقيم.', sk:'bridge'},
 ];
-const CORE = GUIDE_CORE;
+const CORE = GUIDE_CORE.flatMap(c => c.id === 'c_tilt' ? [{id:'c_decl', v:'https://www.youtube.com/results?search_query=weighted+decline+crunch+plate+behind+head', ar:'كرنش على البنش المائل بوزن خلف الرأس', en:'Weighted Decline Crunch', dose:'3 × 12-15', tip:'ثبّتي رجلك تحت المساند والوزن خلف راسك. ارفعي بانحناءة من البطن مو بسحب الرقبة، وانزلي ببطء.', sk:'abdecl'}]
+  : c.id === 'c_sidek' ? [{id:'c_cable', v:'https://www.youtube.com/watch?v=2-qTH6z6j28', ar:'كرنش بالكيبل على الركب', en:'Kneeling Cable Crunch', dose:'3 × 12-15', tip:'على ركبك والحبل عند راسك. قرّبي صدرك من حوضك بالبطن، والحوض ثابت ما يرجع لورا.', sk:'abcable'}] : [c]);
 
 const WARMUP = {
   lower:[ ['Bodyweight Squat','سكوات بوزن الجسم','15 تكرار ببطء لتنشيط الفخذ والمؤخرة.','https://youtu.be/8uoaYwS6iFM'], ['Hip Circles','دوران الورك','دوائر واسعة بالورك، 10 لكل اتجاه.','https://youtu.be/jj2AAH6jbHk'], ['Glute Bridge','جسر المؤخرة','12 تكرار لتفعيل عضلات المؤخرة قبل التحميل.','https://youtu.be/OUgsJ8-Vi0E'], ['Hamstring Stretch','إطالة الفخذ الخلفي','ميلي للأمام برفق للوصول لأصابع القدم، 20 ثانية.','https://youtu.be/lQNjw4J-qbY'], ['Warm-up Set','مجموعة تسخين خفيفة','أدي أول تمرين مركب بوزن خفيف (نحو 50%) لـ 8 تكرارات قبل البدء الفعلي.','https://youtu.be/g-my5q30ZNI'] ],
@@ -1542,7 +1537,7 @@ function startSession(k) {
   Store.touch(k); openSession(k);
 }
 function openSession(k) {
-  { const s0 = sessionOf(k); if (s0) { s0.sets ||= {}; s0.alt ||= {}; s0.warm ||= {}; s0.cool ||= {}; let add = 0; for (const e of exOf(s0.w)) if (!s0.sets[e.id]) { s0.sets[e.id] = [...Array(e.sets)].map(() => ({ w: '', r: '', d: 0, n: '', ok: false })); add = 1; } if (add) Store.touch(k); } }
+  { const s0 = sessionOf(k); if (s0) { s0.sets ||= {}; s0.alt ||= {}; s0.warm ||= {}; s0.cool ||= {}; let add = 0; const ids = new Set(exOf(s0.w).map(e => e.id)); for (const id in s0.sets) if (!ids.has(id) && !s0.sets[id].some(x => x.ok)) { delete s0.sets[id]; add = 1; } for (const e of exOf(s0.w)) if (!s0.sets[e.id]) { s0.sets[e.id] = [...Array(e.sets)].map(() => ({ w: '', r: '', d: 0, n: '', ok: false })); add = 1; } if (add) Store.touch(k); } }
   sesKey = k; unlockAudio(); keepAwake(true);
   const el = $('#session'); renderSession(); el.classList.add('show'); el.scrollTop = 0; render();
 }
@@ -2271,7 +2266,7 @@ boot();
 
 </script>
 <script>
-/*APPV*/const APP_V='202612261640';
+/*APPV*/const APP_V='202612261700';
 (function(){const chk=async()=>{try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/\/\*APPV\*\/const APP_V='(\d+)'/);
  if(m&&m[1]>APP_V){const k='appv-reload-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}catch(e){}};
  addEventListener('load',()=>setTimeout(chk,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
