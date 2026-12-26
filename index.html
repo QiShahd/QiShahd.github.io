@@ -1539,6 +1539,7 @@ function startSession(k) {
   Store.touch(k); openSession(k);
 }
 function openSession(k) {
+  { const s0 = sessionOf(k); if (s0) { s0.sets ||= {}; s0.alt ||= {}; s0.warm ||= {}; s0.cool ||= {}; let add = 0; for (const e of exOf(s0.w)) if (!s0.sets[e.id]) { s0.sets[e.id] = [...Array(e.sets)].map(() => ({ w: '', r: '', d: 0, n: '', ok: false })); add = 1; } if (add) Store.touch(k); } }
   sesKey = k; unlockAudio(); keepAwake(true);
   const el = $('#session'); renderSession(); el.classList.add('show'); el.scrollTop = 0; render();
 }
@@ -1564,7 +1565,7 @@ function cardioCard(s) {
 const DIFF = ['سهل', 'متوسط', 'صعب', 'للآخر'];
 function exCard(s, k, e0, ei, n) {
   const e = s.did?.[e0.id] ? Object.assign({}, e0, (ALL_EX().find(z => z.id === s.did[e0.id]) || {}), { id: e0.id }) : e0;
-  const arr = s.sets[e.id], last = lastFor(e.id, k), alt = !!s.alt[e.id];
+  const arr = (s.sets[e.id] ||= [...Array(e.sets)].map(() => ({ w: '', r: '', d: 0, n: '', ok: false }))), last = lastFor(e.id, k), alt = !!s.alt[e.id];
   const allTop = last && last.sets.length >= arr.length && last.sets.every(x => (num(x.r) || 0) >= topRep(e.reps));
   const done = exDone(s, e.id);
   const rows = arr.map((x, i) => {
@@ -2267,7 +2268,7 @@ boot();
 
 </script>
 <script>
-/*APPV*/const APP_V='202612261500';
+/*APPV*/const APP_V='202612261555';
 (function(){const chk=async()=>{try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/\/\*APPV\*\/const APP_V='(\d+)'/);
  if(m&&m[1]>APP_V){const k='appv-reload-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}catch(e){}};
  addEventListener('load',()=>setTimeout(chk,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
