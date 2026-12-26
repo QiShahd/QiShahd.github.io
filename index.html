@@ -616,10 +616,7 @@ const GUIDE_CORE = [
   {id:'c_bird', v:'https://youtu.be/ZdAHe9_HeEw', ar:'الكلب الطائر', en:'Bird Dog', dose:'3 × 10 لكل جهة', tip:'من وضع اليدين والركبتين، مدي ذراع وساق معاكسة وثبتي مع شد الجذع.', sk:'birddog'},
   {id:'c_bridge', v:'https://youtu.be/J_2ImNPjxtc', ar:'جسر المؤخرة مع شد البطن', en:'Braced Glute Bridge', dose:'3 × 12', tip:'ارفعي حوضك مع شد البطن وإبقاء أسفل الظهر مستقيم.', sk:'bridge'},
 ];
-const CORE = [
-  {id:'c_decl', ex:'abdecl', v:'https://www.youtube.com/results?search_query=weighted+decline+crunch+plate+behind+head', ar:'كرنش على البنش المائل بوزن خلف الرأس', en:'Weighted Decline Crunch', dose:'3 × 12-15', tip:'ثبّتي رجلك تحت المساند والوزن خلف راسك. ارفعي بانحناءة من البطن، وانزلي ببطء.', sk:'abdecl'},
-  {id:'c_cable', ex:'abcable', v:'https://www.youtube.com/watch?v=2-qTH6z6j28', ar:'كرنش بالكيبل على الركب', en:'Kneeling Cable Crunch', dose:'3 × 12-15', tip:'على ركبك والحبل عند راسك. قرّبي صدرك من حوضك بالبطن، والحوض ثابت.', sk:'abcable'},
-];
+const CORE = GUIDE_CORE;
 
 const WARMUP = {
   lower:[ ['Bodyweight Squat','سكوات بوزن الجسم','15 تكرار ببطء لتنشيط الفخذ والمؤخرة.','https://youtu.be/8uoaYwS6iFM'], ['Hip Circles','دوران الورك','دوائر واسعة بالورك، 10 لكل اتجاه.','https://youtu.be/jj2AAH6jbHk'], ['Glute Bridge','جسر المؤخرة','12 تكرار لتفعيل عضلات المؤخرة قبل التحميل.','https://youtu.be/OUgsJ8-Vi0E'], ['Hamstring Stretch','إطالة الفخذ الخلفي','ميلي للأمام برفق للوصول لأصابع القدم، 20 ثانية.','https://youtu.be/lQNjw4J-qbY'], ['Warm-up Set','مجموعة تسخين خفيفة','أدي أول تمرين مركب بوزن خفيف (نحو 50%) لـ 8 تكرارات قبل البدء الفعلي.','https://youtu.be/g-my5q30ZNI'] ],
@@ -1336,7 +1333,7 @@ function tiles(k) {
     <button class="tile" onclick="A.sleep('${k}')">${orbs('sleep')}<div class="t">النوم<small>${sleepingNow ? 'نايمة من ' + fmtTime12(hhmm(st.sleeping)) : D.sleep ? fmtTime12(D.sleep.bed) + ' ← ' + fmtTime12(D.sleep.wake) : 'سجّلي نومك'}</small></div>
       <div class="v">${sleepingNow ? '<span style="font-size:30px">💤</span>' : sm != null ? Math.floor(sm / 60) + '<sub>س</sub>' + (sm % 60 ? ' ' + (sm % 60) + '<sub>د</sub>' : '') : '—'}</div>
       <div class="foot"><span class="badge ${ql}">${sleepingNow ? 'نوم الهنا' : qlt}</span><span>${sleepingNow ? 'صحيتي؟' : '7-9 ساعات'}</span></div></button>
-    <button class="tile" onclick="A.core('${k}')">${orbs('core')}<div class="t">الكور<small>${coreOn ? 'بطن · تمرينين' : 'اختياري اليوم'}</small></div>
+    <button class="tile" onclick="A.core('${k}')">${orbs('core')}<div class="t">الكور<small>${coreOn ? CN + ' تمارين · 6-8 د' : 'اختياري اليوم'}</small></div>
       <div class="v">${coreDone}<sub>/ ${CN}</sub></div>
       <div class="foot"><span class="badge ${coreDone >= CN ? 'ok' : coreDone ? 'mid' : 'low'}">${coreDone >= CN ? 'تم ✓' : coreDone ? 'كمّلي' : 'ابدئي'}</span><span>${coreOn ? 'يومي' : ''}</span></div></button>
   </div>`;
@@ -1510,9 +1507,9 @@ const phaseOf = s => s.phase || (s.end ? 'done' : 'main');
 const totalSets = s => Object.values(s.sets || {}).reduce((a, arr) => a + arr.length, 0);
 const setsDone = s => Object.values(s.sets || {}).reduce((a, arr) => a + arr.filter(x => x.ok).length, 0);
 const exDone = (s, id) => { const arr = (s.sets || {})[id] || []; return arr.length > 0 && arr.every(x => x.ok); };
-const coreDoneN = k => { const D = peek(k); return CORE.filter(c => (D.core || {})[c.id] || (D.session && exDone(D.session, c.ex))).length; };
+const coreDoneN = k => CORE.filter(c => (peek(k).core || {})[c.id]).length;
 const coreOk = k => coreDoneN(k) >= CORE.length;
-const progOf = s => { const ex = WORKOUTS[s.w].ex, k = Object.keys(S.days).find(x => S.days[x].session === s); const d = ex.filter(e => exDone(s, e.id)).length + (s.cardio?.ok ? 1 : 0); return { d, t: ex.length + 1 }; };
+const progOf = s => { const ex = WORKOUTS[s.w].ex, k = Object.keys(S.days).find(x => S.days[x].session === s); const d = ex.filter(e => exDone(s, e.id)).length + (k && coreOk(k) ? 1 : 0) + (s.cardio?.ok ? 1 : 0); return { d, t: ex.length + 2 }; };
 const didKey = (s, exId) => { const sets = s?.sets || {}, did = s?.did || {}; for (const key in sets) if ((did[key] || key) === exId && sets[key].some(x => x.ok)) return key; return null; };
 function lastFor(exId, beforeKey) {
   const ks = Object.keys(S.days).filter(k => k < beforeKey && didKey(S.days[k].session, exId)).sort();
@@ -1555,7 +1552,7 @@ function tick() {
 }
 function coreCardS(k) {
   const D = peek(k), c = D.core || {}, n = coreDoneN(k), ok = n >= CORE.length;
-  return `<div class="card wcard ${ok ? 'isdone' : ''}" id="coreCard"><div class="wc-h"><div><span class="step">قبل الكارديو · أساسي ما يتخطّى · 6-8 د</span><h3>Core · الكـور</h3></div>${ok ? '<span class="badge ok" style="background:#DDF5E6">تم ✓</span>' : `<span class="num mut">${n}/${CORE.length}</span>`}</div>
+  return `<div class="card wcard ${ok ? 'isdone' : ''}" id="coreCard"><div class="wc-h"><div><span class="step">بعد التمارين · قبل الكارديو · أساسي · 6-8 د</span><h3>Core · الكـور</h3></div>${ok ? '<span class="badge ok" style="background:#DDF5E6">تم ✓</span>' : `<span class="num mut">${n}/${CORE.length}</span>`}</div>
     <div class="list">${CORE.map(x => `<div class="it"><button class="chk ${c[x.id] ? 'on' : ''}" onclick="A.coreS('${x.id}')">${c[x.id] ? I.ok : ''}</button><div class="sk-box sm">${Sketch.ex(x.sk)}</div><div class="tx"><b class="exn" style="font-size:14.5px">${x.en}</b><span style="display:block;color:var(--ink2)">${x.ar} · <span class="num">${x.dose}</span></span><span style="display:block;font-size:12px">${x.tip}</span></div>${vid(x.v, '')}</div>`).join('')}</div></div>`;
 }
 function cardioCard(s) {
@@ -1608,7 +1605,7 @@ function renderSession() {
   let body = '';
   if (ph === 'warm') body = wc('Warm-up · الإحمـاء', `الخطوة 1 · ${W.zone === 'lower' ? 'إحماء سفلي' : 'إحماء علوي'} · 5-10 د`, warm, 'warm', 'الإحماء ما ينحسب من وقت التمرين. خذي راحتك فيه.')
     + `<button class="pill dark block" onclick="A.phase('main')">خلصت الإحماء ← ابدئي التمارين</button><button class="pill block" style="margin-top:8px" onclick="A.phase('main')">تخطي الإحماء</button>`;
-  if (ph === 'main') body = EX.map((e, i) => (e.abs && !EX[i - 1]?.abs ? `<div class="corehead"><b>Core · الكـور</b><span>تمارين البطن اليومية · أساسية ما تتخطّى</span></div>` : '') + exCard(s, k, e, i, EX.length + 1)).join('') + cardioCard(s)
+  if (ph === 'main') body = EX.map((e, i) => exCard(s, k, e, i, EX.length + 2)).join('') + coreCardS(k) + cardioCard(s)
     + (s.end ? `<button class="pill dark block" onclick="A.phase('done')">حفظ التعديلات</button>` : `<button class="pill dark block" onclick="A.endMain()">خلصت التمارين والكور والكارديو ← الإطالة</button>`);
   if (ph === 'cool') body = `<div class="donebox"><div class="num big">${fmtClock((s.end - s.start) / 1000)}</div><span>وقت تمرينك الفعلي، انحفظ ✓</span></div>`
     + wc('Cool-down · الإطالـة', `الخطوة 3 · ${W.zone === 'lower' ? 'إطالة الجزء السفلي' : 'إطالة الجزء العلوي'}`, cool, 'cool', STRETCH_TIP)
@@ -1904,7 +1901,7 @@ const A = {
     if (nIn > -1) next = `الجاي: الجولة ${nIn + 1} من ${s.sets[id].length} · <span class="exn">${s.alt[id] ? (e.aen || e.alt) : e.en}</span>`;
     else for (let q = 1; q < EX.length; q++) { const z = EX[(ei + q) % EX.length]; if (s.sets[z.id].some(y => !y.ok)) { next = `التمرين الجاي: <span class="exn">${s.alt[z.id] ? (z.aen || z.alt) : z.en}</span>`; break; } }
     renderSession();
-    if (exDone(s, id)) { const nx = EX.slice(ei + 1).find(z => !exDone(s, z.id)) || EX.find(z => !exDone(s, z.id)); setTimeout(() => (nx ? $('#ex-' + nx.id) : $('#cardioCard'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); }
+    if (exDone(s, id)) { const nx = EX.slice(ei + 1).find(z => !exDone(s, z.id)) || EX.find(z => !exDone(s, z.id)); setTimeout(() => (nx ? $('#ex-' + nx.id) : $(coreOk(sesKey) ? '#cardioCard' : '#coreCard'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 350); }
     if (next) startRest(next, x.d, [id, i]);
     else { startRest(!s.cardio?.ok ? 'خلصتي كل التمارين 💪 الجاي: الكارديو' : 'خلصتي التمارين والكارديو كلها 🎉', x.d, [id, i]); if (s.cardio?.ok) this.celebrate(); }
   },
@@ -1948,7 +1945,8 @@ const A = {
   endMain() {
     const s = sessionOf(sesKey), pr = progOf(s);
     const miss = exOf(s.w).filter(e => e.abs && !exDone(s, e.id)).map(e => e.en);
-    if (miss.length) { const k0 = sesKey; openSheet('البطن ما يتخطّى 💪', `<p style="margin:0 4px 12px;line-height:1.8">اتفقنا إن البطن والكور أساسيين كل يوم. باقي عليك:</p><div class="card list" style="padding:6px 16px">${miss.map(m => `<div class="it"><div class="tx"><b class="exn" style="font-size:15px">${m}</b></div></div>`).join('')}</div><button class="pill dark block" id="goAbs">يلا أكمّلها</button>`, c => { $('#goAbs', c.el).onclick = () => { c.close(); const f = exOf(s.w).find(e => e.abs && !exDone(s, e.id)); ($(f ? '#ex-' + f.id : '#cardioCard'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }); return; }
+    if (!coreOk(sesKey)) miss.push(`الكور (${coreDoneN(sesKey)}/${CORE.length})`);
+    if (miss.length) { const k0 = sesKey; openSheet('البطن ما يتخطّى 💪', `<p style="margin:0 4px 12px;line-height:1.8">اتفقنا إن البطن والكور أساسيين كل يوم. باقي عليك:</p><div class="card list" style="padding:6px 16px">${miss.map(m => `<div class="it"><div class="tx"><b class="exn" style="font-size:15px">${m}</b></div></div>`).join('')}</div><button class="pill dark block" id="goAbs">يلا أكمّلها</button>`, c => { $('#goAbs', c.el).onclick = () => { c.close(); const f = exOf(s.w).find(e => e.abs && !exDone(s, e.id)); ($(f ? '#ex-' + f.id : '#coreCard'))?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }; }); return; }
     const go = () => { const k = sesKey; s.end = Date.now(); s.phase = 'cool'; Store.touch(k); Store.flush(); renderSession(); $('#session').scrollTop = 0; toast(`وقتك ${fmtClock((s.end - s.start) / 1000)} ✓ الحين الإطالة`); };
     if (pr.d < pr.t) confirmSheet('باقي تمارين', `خلصتي ${pr.d} من ${pr.t}. تبين تنهين وقت التمرين الحين وتنتقلين للإطالة؟`, 'إنهاء الوقت', go); else go();
   },
@@ -2045,7 +2043,7 @@ const A = {
     const draw = c => {
       const D = day(k); D.core ||= {};
       const n = coreDoneN(k), CN = CORE.length;
-      c.body.innerHTML = `<p class="hint" style="margin:0 4px 12px">تمارين البطن اليومية. بأيام التمرين تسجلينها داخل التمرين قبل الكارديو بالأوزان وتنحسب هنا لحالها، وبأيام الراحة علّميها هنا.</p>
+      c.body.innerHTML = `<p class="hint" style="margin:0 4px 12px">روتين 6-8 دقائق. بأيام التمرين يطلع لك داخل التمرين بعد التمارين وقبل الكارديو، وبأيام الراحة تسوينه من هنا.</p>
         <div class="card list" style="padding:6px 16px">${CORE.map(x => `<div class="it"><div class="sk-box">${Sketch.ex(x.sk)}</div><div class="tx"><b class="exn">${x.en}</b><span style="display:block;color:var(--ink2)">${x.ar} · <span class="num">${x.dose}</span></span><span style="display:block;font-size:12px">${x.tip}</span>${vid(x.v, 'فيديو')}</div><button class="chk ${D.core[x.id] ? 'on' : ''}" data-c="${x.id}">${D.core[x.id] ? I.ok : ''}</button></div>`).join('')}</div>
         <div class="kcalbar"><span>${n} من ${CN}</span><span>${n >= CN ? 'تم ✓' : ''}</span></div><div class="bar"><i style="width:${n / CN * 100}%"></i></div>`;
       $$('[data-c]', c.el).forEach(b => b.onclick = () => { D.core[b.dataset.c] = !D.core[b.dataset.c]; Store.touch(k); draw(c); render(); });
@@ -2273,7 +2271,7 @@ boot();
 
 </script>
 <script>
-/*APPV*/const APP_V='202612261620';
+/*APPV*/const APP_V='202612261640';
 (function(){const chk=async()=>{try{const r=await fetch(location.pathname+'?chk='+Date.now(),{cache:'no-store'});const t=await r.text();const m=t.match(/\/\*APPV\*\/const APP_V='(\d+)'/);
  if(m&&m[1]>APP_V){const k='appv-reload-'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,1)}catch(e){}location.replace(location.pathname+'?v='+m[1]+location.hash)}}catch(e){}};
  addEventListener('load',()=>setTimeout(chk,1500));document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')chk()})})();
